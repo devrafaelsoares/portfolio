@@ -7,7 +7,7 @@
             "role": "Node.js/Python backend and applied AI (LangChain)",
             "see_projects": "See projects",
             "download_cv": "Download resume",
-            "role_title": "Mid-level Full Stack Developer"
+            "role_title": "Backend Software Engineer · Distributed Systems & Applied AI"
         },
         "nav": {
             "home": "Home",
@@ -309,7 +309,7 @@
         },
         "about": {
             "title": "About",
-            "bio": "Rafael Henrique Soares de Freitas is a mid-level Full Stack Developer based in Brasília, Brazil, focused on Node.js/Python backend and applied AI with LangChain. Rafael works on full stack production systems, from planning to delivery, including a platform with over 800 concurrent users at peak and more than 1,000 kits delivered.",
+            "bio": "Rafael Henrique Soares de Freitas is a Backend Software Engineer based in Brasília, Brazil, focused on distributed systems and applied AI with Node.js, Python and LangChain. Rafael works on production systems, from planning to delivery, including a platform with over 800 concurrent users at peak and more than 1,000 kits delivered.",
             "copy_idle": "Copy bio",
             "copy_copied": "Bio copied",
             "copy_failed": "Couldn't copy"

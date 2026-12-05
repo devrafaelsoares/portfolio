@@ -7,7 +7,7 @@
             "role": "Backend Node.js/Python e IA aplicada (LangChain)",
             "see_projects": "Ver projetos",
             "download_cv": "Baixar currículo",
-            "role_title": "Desenvolvedor Full Stack Pleno"
+            "role_title": "Desenvolvedor Backend · Sistemas distribuídos e IA aplicada"
         },
         "nav": {
             "home": "Início",
@@ -309,7 +309,7 @@
         },
         "about": {
             "title": "Sobre",
-            "bio": "Rafael Henrique Soares de Freitas é Desenvolvedor Full Stack Pleno em Brasília, com foco em backend Node.js/Python e IA aplicada com LangChain. Atua em sistemas full stack em produção, do planejamento à entrega, incluindo plataforma com mais de 800 usuários simultâneos no pico e mais de 1.000 kits entregues.",
+            "bio": "Rafael Henrique Soares de Freitas é Desenvolvedor Backend em Brasília, com foco em sistemas distribuídos e IA aplicada, usando Node.js, Python e LangChain. Atua em sistemas em produção, do planejamento à entrega, incluindo plataforma com mais de 800 usuários simultâneos no pico e mais de 1.000 kits entregues.",
             "copy_idle": "Copiar bio",
             "copy_copied": "Bio copiada",
             "copy_failed": "Não foi possível copiar"
