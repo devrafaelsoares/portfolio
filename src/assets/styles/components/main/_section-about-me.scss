@@ -1,41 +1,85 @@
 @use '../../variables';
+@import '../../mixins';
 
-.main__about-me {
-    grid-area: section-about-me;
-    padding: 5rem 0;
-
-    .about-me__content {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1.5rem;
-        width: min(92%, 1100px);
-        margin: 0 auto;
-    }
-
-    .about-me__bio {
-        font-size: 1.05rem;
-        line-height: 1.7;
-        max-width: 65ch;
-        color: variables.$text-secondary;
-    }
-
-    .about-me__copy {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.6rem 1.25rem;
-        border-radius: var(--radius-md);
-        border: 1px solid var(--glass-border);
-        background: var(--glass-bg);
+// ─── About ────────────────────────────────────────────────────────────────────
+.about {
+    &__statement {
+        max-width: 30ch;
+        font-family: variables.$display-font;
+        font-size: clamp(1.5rem, 3vw, 2.15rem);
+        font-weight: 500;
+        line-height: 1.25;
+        letter-spacing: -0.025em;
         color: variables.$text-primary;
-        font-size: 0.9rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: border-color 0.2s ease;
+    }
 
-        &:hover {
-            border-color: rgba(7, 95, 228, 0.3);
+    &__facts {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        border-top: 1px solid var(--rule);
+
+        @include tablet {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 2.5rem;
+        }
+    }
+
+    &__fact {
+        display: grid;
+        gap: 0.2rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--rule);
+
+        dt {
+            font-family: variables.$mono-font;
+            font-size: 0.78rem;
+            color: variables.$text-muted;
+        }
+
+        dd {
+            font-size: 1rem;
+            font-weight: 500;
+            color: variables.$text-primary;
+        }
+    }
+
+    &__bio {
+        max-width: 68ch;
+        padding-left: 1.25rem;
+        border-left: 1px solid var(--rule-strong);
+
+        blockquote p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: variables.$text-secondary;
+        }
+    }
+
+    &__bio-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+        margin-bottom: 0.25rem;
+
+        > span {
+            font-family: variables.$mono-font;
+            font-size: 0.78rem;
+            color: variables.$text-muted;
+        }
+    }
+
+    &__copy {
+        font-size: 0.85rem;
+        font-weight: 500;
+
+        &[data-state='copied'] {
+            color: variables.$accent-emerald;
+        }
+
+        &[data-state='failed'] {
+            color: variables.$accent-rose;
         }
     }
 }

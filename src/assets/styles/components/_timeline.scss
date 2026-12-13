@@ -1,161 +1,78 @@
 @use '../variables';
 
-// ─── Timeline ─────────────────────────────────────────────────────────────────
-
-$dot-size: 12px;
-$dot-border: 3px;
-$line-width: 2px;
-$spacing: 48px;
-
+// ─── Experience: period on the left, role on the right ───────────────────────
 .timeline {
-    margin-top: $spacing;
-    width: min(92%, 1100px);
-    margin-inline: auto;
+    list-style: none;
+    border-top: 1px solid var(--rule-strong);
 }
 
-.timeline__content {
-    position: relative;
-    width: min(100%, 760px);
-    padding: $spacing 0 $spacing 2.5rem;
-    list-style: none;
-    text-align: left;
+.timeline__item {
+    border-bottom: 1px solid var(--rule);
+}
 
-    // Gradient vertical line
-    &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: $line-width;
-        height: 100%;
-        background: linear-gradient(
-            to bottom,
-            transparent 0%,
-            variables.$accent 15%,
-            variables.$accent-secondary 70%,
-            transparent 100%
-        );
-        border-radius: 1px;
+.job {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 1.75rem 0;
+
+    @media (min-width: 640px) {
+        grid-template-columns: 11rem minmax(0, 1fr);
+        gap: 1.5rem;
     }
 
-    // ── Individual event ──────────────────────────────────────────────
-    .event {
-        position: relative;
-        background: #13171c;
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        border-radius: 8px;
-        padding: 2rem;
-        margin-bottom: 2rem;
-        display: grid;
-        gap: 1rem;
-        transition:
-            transform 0.3s ease,
-            box-shadow 0.3s ease,
-            border-color 0.3s ease;
+    &__period {
+        padding-top: 0.35rem;
+        font-family: variables.$mono-font;
+        font-size: 0.8rem;
+        color: variables.$text-muted;
+    }
 
-        &:last-of-type {
-            margin-bottom: 0;
-        }
+    &__body {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
 
-        &:hover {
-            transform: translateX(6px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-            border-color: rgba(7, 95, 228, 0.2);
-        }
+    &__company {
+        font-family: variables.$display-font;
+        font-size: 1.35rem;
+        font-weight: 600;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+        color: variables.$text-primary;
+    }
 
-        // Glowing dot
-        &::after {
-            content: '';
-            position: absolute;
-            left: calc(-2.5rem - #{$dot-size * 0.5} + #{$line-width * 0.5});
-            top: 2.2rem; // Aligned with the title inside the padded card
-            width: $dot-size;
-            height: $dot-size;
-            border-radius: 50%;
-            background: variables.$accent;
-            border: $dot-border solid variables.$bg-primary;
-            box-shadow: none;
-            z-index: 1;
-            animation: dot-pulse 3s ease-in-out infinite;
-        }
+    &__role {
+        margin-top: 0.2rem;
+        font-size: 0.95rem;
+        color: variables.$text-secondary;
+    }
 
-        @keyframes dot-pulse {
-            0%,
-            100% {
-                box-shadow: none;
-            }
-            50% {
-                box-shadow: none;
-            }
-        }
+    &__highlights {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        max-width: 68ch;
+        margin-top: 1.1rem;
+        list-style: none;
 
-        // ── Year badge ─────────────────────────────────────────────
-        &.__year-container,
-        &__year-container {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-
-            h3 {
-                font-family: variables.$mono-font;
-                font-size: 0.9rem;
-                font-weight: 600;
-                color: variables.$accent-hover;
-                background: rgba(7, 95, 228, 0.1);
-                border: 1px solid rgba(7, 95, 228, 0.25);
-                padding: 0.25rem 0.75rem;
-                border-radius: 8px;
-                letter-spacing: 0.05em;
-            }
-
-            .year-container__icon {
-                color: variables.$accent-hover;
-                font-size: 1.1rem;
-            }
-        }
-
-        // ── Title ─────────────────────────────────────────────────
-        &__title-container {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-
-            h2 {
-                font-size: 1.5rem;
-                font-weight: 700;
-                color: variables.$text-primary;
-                letter-spacing: -0.01em;
-            }
-
-            .title-container__icon {
-                color: variables.$accent-secondary;
-                font-size: 1.2rem;
-            }
-        }
-
-        // ── About text ─────────────────────────────────────────────
-        p,
-        .event__about {
-            font-size: 1.05rem;
-            line-height: 1.7;
-            color: variables.$text-muted;
-            max-width: 600px;
-        }
-
-        // ── Highlights ─────────────────────────────────────────────
-        &__highlights {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            max-width: 600px;
-            padding-left: 1.1rem;
-            list-style: disc;
-            font-size: 0.98rem;
+        li {
+            position: relative;
+            padding-left: 1.25rem;
+            font-size: 0.95rem;
             line-height: 1.6;
-            color: variables.$text-muted;
+            color: variables.$text-secondary;
 
-            li::marker {
-                color: variables.$accent-hover;
+            // Short dash instead of a bullet
+            &::before {
+                content: '';
+                position: absolute;
+                top: 0.8em;
+                left: 0;
+                width: 0.6rem;
+                height: 1px;
+                background: variables.$accent-hover;
             }
         }
     }

@@ -1,13 +1,19 @@
 import type { ReactElement } from 'react';
-import { useState } from 'react';
-import { FaCheck, FaCopy } from 'react-icons/fa6';
+import { useEffect, useRef, useState } from 'react';
+import { FaCheck, FaRegCopy } from 'react-icons/fa6';
 import { useTranslation } from 'react-i18next';
 import Reveal from '@/components/util/Reveal';
+import Section from '@/components/Section';
+
+const facts = ['focus', 'education'] as const;
 
 export default function Index(): ReactElement {
     const { t } = useTranslation();
     const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
+    const timer = useRef<number>();
     const bio = t('about.bio');
+
+    useEffect(() => () => window.clearTimeout(timer.current), []);
 
     const copyBio = async () => {
         try {
@@ -16,25 +22,50 @@ export default function Index(): ReactElement {
         } catch {
             setCopyState('failed');
         }
-        setTimeout(() => setCopyState('idle'), 2500);
+        window.clearTimeout(timer.current);
+        timer.current = window.setTimeout(() => setCopyState('idle'), 2500);
     };
 
     return (
-        <section data-section className='section main__about-me' id='about'>
-            <Reveal delay={0.2}>
-                <div className='section__content'>
-                    <h1 className='section-title'>{t('about.title')}</h1>
-                </div>
+        <Section id='about' index='01' title={t('about.title')} className='about'>
+            <Reveal delay={0.05}>
+                <p className='about__statement'>{t('about.statement')}</p>
             </Reveal>
-            <Reveal delay={0.3}>
-                <div className='about-me__content'>
-                    <p className='about-me__bio'>{bio}</p>
-                    <button type='button' className='about-me__copy' onClick={copyBio}>
-                        {copyState === 'copied' ? <FaCheck /> : <FaCopy />}
-                        <span aria-live='polite'>{t(`about.copy_${copyState}`)}</span>
-                    </button>
-                </div>
+
+            <Reveal delay={0.1}>
+                <dl className='about__facts'>
+                    {facts.map(key => (
+                        <div key={key} className='about__fact'>
+                            <dt>{t(`about.facts.${key}.label`)}</dt>
+                            <dd>{t(`about.facts.${key}.value`)}</dd>
+                        </div>
+                    ))}
+                </dl>
             </Reveal>
-        </section>
+
+            <Reveal delay={0.1}>
+                <figure className='about__bio'>
+                    <figcaption className='about__bio-head'>
+                        <span>{t('about.bio_label')}</span>
+                        <button
+                            type='button'
+                            className='btn btn--ghost about__copy'
+                            onClick={copyBio}
+                            data-state={copyState}
+                        >
+                            {copyState === 'copied' ? (
+                                <FaCheck aria-hidden='true' />
+                            ) : (
+                                <FaRegCopy aria-hidden='true' />
+                            )}
+                            <span aria-live='polite'>{t(`about.copy_${copyState}`)}</span>
+                        </button>
+                    </figcaption>
+                    <blockquote>
+                        <p>{bio}</p>
+                    </blockquote>
+                </figure>
+            </Reveal>
+        </Section>
     );
 }

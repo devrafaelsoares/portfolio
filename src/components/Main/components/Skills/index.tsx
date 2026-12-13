@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 import Reveal from '@/components/util/Reveal';
+import Section from '@/components/Section';
 import { useTranslation } from 'react-i18next';
 import {
     TYPESCRIPT,
@@ -34,14 +35,8 @@ const categories: Category[] = [
 export default function Index(): ReactElement {
     const { t } = useTranslation();
     return (
-        <section data-section className='section main__skills' id='skills'>
-            <Reveal delay={0.2}>
-                <div className='section__content'>
-                    <h1 className='section-title'>{t('skills.title')}</h1>
-                </div>
-            </Reveal>
-
-            <Reveal delay={0.3}>
+        <Section id='skills' index='04' title={t('skills.title')} className='skills'>
+            <Reveal delay={0.05}>
                 <dl className='skills__list'>
                     {categories.map(({ labelKey, techs }) => (
                         <div key={labelKey} className='skills__row'>
@@ -49,7 +44,13 @@ export default function Index(): ReactElement {
                             <dd className='skills__techs'>
                                 {techs.map(({ name, url, slug }) => (
                                     <span key={slug} className='skills__tech'>
-                                        <img src={url} alt='' className='skills__icon' />
+                                        <img
+                                            src={url}
+                                            alt=''
+                                            className='skills__icon'
+                                            loading='lazy'
+                                            decoding='async'
+                                        />
                                         {name}
                                     </span>
                                 ))}
@@ -58,6 +59,6 @@ export default function Index(): ReactElement {
                     ))}
                 </dl>
             </Reveal>
-        </section>
+        </Section>
     );
 }
