@@ -3,7 +3,6 @@ import type { Project, ProjectCategory } from '@/types/project';
 import type { Image } from '@/types/image';
 import type { Technologie } from '@/types/technologie';
 import {
-    ASTRO,
     CSS,
     DOCKER,
     FASTAPI,
@@ -17,7 +16,6 @@ import {
     REACT,
     REDIS,
     SPRINGBOOT,
-    TAILWINDCSS,
     TYPESCRIPT,
 } from '@/data/technologies';
 import { developer } from '@/data/developer';
@@ -29,9 +27,18 @@ type ProjectData = {
     readonly date: Date;
     readonly technologies: Technologie[];
     readonly screenshots?: string[];
+    readonly url?: string;
 };
 
 const projectsData: ProjectData[] = [
+    {
+        id: 'radar_dou',
+        category: 'DATA',
+        image: { url: 'projects/radar-dou.svg' },
+        date: new Date('2026-12-13'),
+        url: 'https://github.com/devrafaelsoares/radar-dou',
+        technologies: [PYTHON, POSTGRESQL, DOCKER],
+    },
     {
         id: 'sofia',
         category: 'PLATFORM',
@@ -60,30 +67,11 @@ const projectsData: ProjectData[] = [
         ],
     },
     {
-        id: 'motta_barberclub',
-        category: 'LANDING_PAGE',
-        image: { url: 'projects/motta-barberclub.png' },
-        date: new Date('2026-10-10'),
-        technologies: [ASTRO, TAILWINDCSS, TYPESCRIPT, CSS],
-        screenshots: [
-            'projects/screenshots/motta-hero.png',
-            'projects/screenshots/motta-services.png',
-            'projects/screenshots/motta-experience.png',
-        ],
-    },
-    {
         id: 'url_shortener',
         category: 'API',
         image: { url: 'projects/url-shortener.png?v=2' },
         date: new Date('2025-01-12'),
         technologies: [TYPESCRIPT, NODEJS, POSTGRESQL, REDIS, DOCKER],
-    },
-    {
-        id: 'store_api',
-        category: 'API',
-        image: { url: 'projects/store-api.png?v=2' },
-        date: new Date('2024-01-03'),
-        technologies: [JAVA, SPRINGBOOT, POSTGRESQL, REDIS, DOCKER],
     },
     {
         id: 'spring_auth',

@@ -2,7 +2,7 @@ import type { Developer } from './developer';
 import type { Image } from './image';
 import type { Technologie } from './technologie';
 
-export type ProjectCategory = 'PLATFORM' | 'API' | 'LANDING_PAGE';
+export type ProjectCategory = 'PLATFORM' | 'API' | 'DATA' | 'LANDING_PAGE';
 
 export type ProjectDetail = {
     readonly overview: string;
