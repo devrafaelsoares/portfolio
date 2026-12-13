@@ -1,8 +1,9 @@
-import { CgMenuRight, CgClose } from 'react-icons/cg';
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { MenuResponsiveContext } from '@/contexts/MenuContext';
 import classnames from 'classnames';
 import { useTranslation } from 'react-i18next';
+import { useScrollLock } from '@/hooks/useScrollLock';
+import { scrollToSection } from '@/utils/scroll';
 import Navigation from './components/Navigation';
 import Logo from '@/components/icons/Logo';
 import '@/assets/styles/components/_header.scss';
@@ -10,68 +11,151 @@ import '@/assets/styles/components/_header.scss';
 export default function Index() {
     const { isActiveMenu, setIsMenuActive } = useContext(MenuResponsiveContext);
     const [scrolled, setScrolled] = useState(false);
-    const { i18n } = useTranslation();
+    const [hidden, setHidden] = useState(false);
+    const { t, i18n } = useTranslation();
+    const menuButtonRef = useRef<HTMLButtonElement>(null);
+    const headerRef = useRef<HTMLElement>(null);
+    const isPortuguese = i18n.language.startsWith('pt');
 
+    useScrollLock(isActiveMenu);
+
+    // Border once scrolled; hide while reading down, show again on the way up
     useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 20);
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        return () => window.removeEventListener('scroll', handleScroll);
+        let lastY = window.scrollY;
+        let ticking = false;
+        const update = () => {
+            const y = window.scrollY;
+            const delta = y - lastY;
+            setScrolled(y > 8);
+            if (Math.abs(delta) > 6) {
+                const focused = document.activeElement;
+                const focusInside =
+                    headerRef.current?.contains(focused) && focused?.matches(':focus-visible');
+                setHidden(delta > 0 && y > 480 && !focusInside);
+                lastY = y;
+            }
+            ticking = false;
+        };
+        const onScroll = () => {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(update);
+            }
+        };
+        update();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
+    // While the mobile menu is open: Esc closes it, the page behind is inert,
+    // focus starts on the first link and returns to the button on close.
+    useEffect(() => {
+        if (!isActiveMenu) return;
+        const outside = document.querySelectorAll<HTMLElement>('#content, .site-footer');
+        outside.forEach(el => (el.inert = true));
+        const firstLink = document.querySelector<HTMLElement>('.site-nav__link');
+        firstLink?.focus({ preventScroll: true });
+
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                setIsMenuActive(false);
+                menuButtonRef.current?.focus();
+            }
+        };
+        // Closing automatically if the screen grows into the desktop layout
+        const desktop = window.matchMedia('(min-width: 992px)');
+        const onResize = () => desktop.matches && setIsMenuActive(false);
+
+        window.addEventListener('keydown', onKeyDown);
+        desktop.addEventListener('change', onResize);
+        return () => {
+            outside.forEach(el => (el.inert = false));
+            window.removeEventListener('keydown', onKeyDown);
+            desktop.removeEventListener('change', onResize);
+        };
+    }, [isActiveMenu, setIsMenuActive]);
+
     const toggleLanguage = () => {
-        const newLang = i18n.language.startsWith('pt') ? 'en-US' : 'pt-BR';
-        i18n.changeLanguage(newLang);
+        i18n.changeLanguage(isPortuguese ? 'en-US' : 'pt-BR');
     };
 
     return (
         <header
-            className={classnames('container__header', {
-                'active-menu-responsive': isActiveMenu,
-                scrolled,
+            ref={headerRef}
+            className={classnames('site-header', {
+                'is-scrolled': scrolled,
+                'is-hidden': hidden && !isActiveMenu,
+                'is-menu-open': isActiveMenu,
             })}
         >
-            <div className='header__content'>
-                <div className='content__logo-container' title='devrafaelsoares'>
-                    <Logo className='logo-container__icon' />
-                    <h2 className='logo-container__text'>
-                        <span>dev</span>rafaelsoares
-                    </h2>
-                </div>
-                <Navigation />
-                <button
-                    onClick={toggleLanguage}
-                    style={{
-                        background: 'transparent',
-                        border: '1px solid #075fe4',
-                        color: '#5b9dff',
-                        borderRadius: '4px',
-                        padding: '4px 10px',
-                        cursor: 'pointer',
-                        fontWeight: 'bold',
-                        marginLeft: 'auto',
-                        marginRight: '16px',
-                        fontSize: '0.8rem',
-                        letterSpacing: '0.05em',
+            <a className='skip-link' href='#content'>
+                {t('a11y.skip_to_content')}
+            </a>
+            <div className='site-header__inner'>
+                <a
+                    href='#apresentation'
+                    className='site-header__brand'
+                    onClick={e => {
+                        e.preventDefault();
+                        if (isActiveMenu) {
+                            setIsMenuActive(false);
+                            requestAnimationFrame(() =>
+                                requestAnimationFrame(() => scrollToSection('apresentation')),
+                            );
+                        } else {
+                            scrollToSection('apresentation');
+                        }
                     }}
-                    title='Mudar Idioma / Change Language'
                 >
-                    {i18n.language.startsWith('pt') ? 'EN' : 'PT'}
-                </button>
-                <div className='content__resposive-nav'>
+                    <Logo className='site-header__mark' aria-hidden='true' />
+                    <span className='site-header__wordmark'>
+                        <span>dev</span>rafaelsoares
+                    </span>
+                </a>
+
+                <Navigation />
+
+                <div className='site-header__actions'>
                     <button
-                        className='menu__button'
-                        onClick={() => setIsMenuActive(!isActiveMenu)}
-                        title={isActiveMenu ? 'Fechar o menu' : 'Abrir o menu'}
+                        type='button'
+                        className='site-header__lang'
+                        onClick={toggleLanguage}
+                        aria-label={t('header.language_label')}
+                        lang={isPortuguese ? 'en' : 'pt-BR'}
                     >
-                        {isActiveMenu ? (
-                            <CgClose className='icon' />
-                        ) : (
-                            <CgMenuRight className='icon' />
-                        )}
+                        <span
+                            aria-hidden='true'
+                            className={classnames({ 'is-current': isPortuguese })}
+                        >
+                            PT
+                        </span>
+                        <span aria-hidden='true' className='site-header__lang-sep'>
+                            /
+                        </span>
+                        <span
+                            aria-hidden='true'
+                            className={classnames({ 'is-current': !isPortuguese })}
+                        >
+                            EN
+                        </span>
+                    </button>
+
+                    <button
+                        ref={menuButtonRef}
+                        type='button'
+                        className='site-header__menu-btn'
+                        onClick={() => setIsMenuActive(!isActiveMenu)}
+                        aria-expanded={isActiveMenu}
+                        aria-controls='site-nav'
+                        aria-label={isActiveMenu ? t('header.menu_close') : t('header.menu_open')}
+                    >
+                        <span className='site-header__menu-icon' aria-hidden='true'>
+                            <span />
+                            <span />
+                        </span>
                     </button>
                 </div>
             </div>
         </header>
     );
 }
-// EOF

@@ -1,220 +1,377 @@
 @use '../variables';
 @import '../mixins';
 
-// ─── Variables ────────────────────────────────────────────────────────────────
-$transition-normal: 0.3s ease;
-
 // ─── Header ───────────────────────────────────────────────────────────────────
-.container__header {
-    height: 70px;
-    width: 100%;
-    display: flex;
+.site-header {
     position: fixed;
-    align-items: center;
-    background-color: rgba(variables.$bg-primary, 0.7);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid transparent;
-    grid-area: header;
-    padding: 0 1.5rem;
+    inset: 0 0 auto;
     z-index: 100;
+    height: var(--header-height);
+    background-color: variables.$bg-primary;
+    border-bottom: 1px solid transparent;
     transition:
-        border-color $transition-normal,
-        background-color $transition-normal,
-        box-shadow $transition-normal;
+        border-color var(--dur-med) var(--ease-out),
+        transform var(--dur-slow) var(--ease-out);
 
-    &.scrolled {
-        background-color: rgba(variables.$bg-primary, 0.92);
-        border-bottom-color: variables.$border-color;
-        box-shadow: 0 4px 32px rgba(0, 0, 0, 0.3);
+    // Slides away while reading down, back on the way up
+    &.is-hidden {
+        transform: translateY(-100%);
     }
 
-    .header__content {
-        width: 100%;
-        max-width: 1200px;
-        margin: 0 auto;
+    // Keyboard users tabbing into a hidden header must see it
+    &.is-hidden:has(:focus-visible) {
+        transform: none;
+    }
+
+    &.is-scrolled,
+    &.is-menu-open {
+        border-bottom-color: var(--rule);
+    }
+
+    &__inner {
         display: flex;
-        justify-content: space-between;
         align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        width: var(--page-width);
+        height: 100%;
+        margin: 0 auto;
+    }
 
-        // ── Logo ──────────────────────────────────────────────────────────
-        .content__logo-container {
-            display: flex;
-            gap: 0.6rem;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            text-decoration: none;
-            transition: opacity $transition-normal;
+    // ── Brand ────────────────────────────────────────────────────────────
+    &__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        min-height: 44px;
+        margin-right: auto;
+    }
 
+    &__mark {
+        width: 1.15rem;
+        height: 1.15rem;
+        fill: variables.$accent;
+        transition: transform var(--dur-slow) var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &__brand:hover &__mark {
+            transform: rotate(60deg);
+        }
+    }
+
+    &__wordmark {
+        font-family: variables.$mono-font;
+        font-size: 0.95rem;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        color: variables.$text-primary;
+
+        span {
+            color: variables.$text-muted;
+        }
+    }
+
+    // ── Actions (language + menu) ────────────────────────────────────────
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    &__lang {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 0.5rem;
+        font-family: variables.$mono-font;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: variables.$text-muted;
+        background: transparent;
+        border-radius: var(--radius-md);
+        cursor: pointer;
+        transition: color var(--dur-fast) var(--ease-out);
+
+        .is-current {
+            color: variables.$text-primary;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
             &:hover {
-                opacity: 0.8;
-            }
-
-            .logo-container__icon {
-                width: 2rem;
-                fill: variables.$accent;
-                animation: spin 6s linear infinite;
-                filter: drop-shadow(0 0 6px rgba(variables.$accent, 0.5));
-            }
-
-            .logo-container__text {
-                font-size: 1rem;
-                font-weight: 600;
-                font-family: variables.$mono-font;
-                color: variables.$text-primary;
-                letter-spacing: -0.02em;
-
-                span {
-                    color: variables.$accent-hover;
-                }
+                color: variables.$text-secondary;
             }
         }
 
-        // ── Navigation ────────────────────────────────────────────────────
-        .content__nav {
-            background-color: transparent;
+        &:active {
+            transform: scale(0.97);
+        }
+    }
 
-            .nav__links {
-                display: none;
-                gap: 0.25rem;
-                padding: 0 1rem;
+    &__lang-sep {
+        color: rgba(255, 255, 255, 0.2);
+    }
 
-                .links__link {
-                    cursor: pointer;
+    // ── Menu button (two lines → X) ──────────────────────────────────────
+    &__menu-btn {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        background: transparent;
+        border-radius: var(--radius-md);
+        cursor: pointer;
 
-                    a {
-                        display: block;
-                        padding: 0.5rem 0.875rem;
-                        font-size: 0.95rem;
-                        font-weight: 500;
-                        color: variables.$text-secondary;
-                        border-radius: var(--radius-sm);
-                        transition:
-                            color $transition-normal,
-                            background-color $transition-normal;
-                        position: relative;
-                        letter-spacing: 0.01em;
-
-                        &::after {
-                            content: '';
-                            position: absolute;
-                            bottom: 4px;
-                            left: 50%;
-                            transform: translateX(-50%);
-                            width: 0;
-                            height: 2px;
-                            background: variables.$gradient-accent;
-                            border-radius: 1px;
-                            transition: width $transition-normal;
-                        }
-
-                        &:hover,
-                        &.active {
-                            color: variables.$text-primary;
-
-                            &::after {
-                                width: calc(100% - 1.75rem);
-                            }
-                        }
-
-                        &.active {
-                            color: variables.$accent-hover;
-                        }
-                    }
-                }
-            }
-
-            @include notebook {
-                display: block;
-                .nav__links {
-                    display: flex;
-                    align-items: center;
-                    justify-content: flex-end;
-                }
-            }
+        &:active {
+            transform: scale(0.97);
         }
 
-        .content__nav.active-menu-responsive {
-            position: fixed;
-            top: 70px;
+        @include notebook {
+            display: none;
+        }
+    }
+
+    &__menu-icon {
+        position: relative;
+        width: 20px;
+        height: 10px;
+
+        span {
+            position: absolute;
             left: 0;
             width: 100%;
-            height: calc(100vh - 70px);
-            background-color: rgba(variables.$bg-primary, 0.98);
-            backdrop-filter: blur(20px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 99;
+            height: 1.5px;
+            background: variables.$text-primary;
+            transition: transform var(--dur-med) var(--ease-out);
 
-            .nav__links {
-                display: flex;
-                flex-direction: column;
-                gap: 0.5rem;
-                align-items: center;
-
-                .links__link a {
-                    font-size: 1.6rem;
-                    padding: 0.75rem 2rem;
-                    text-align: center;
-                }
+            &:first-child {
+                top: 0;
             }
 
-            @include notebook {
-                position: inherit;
-                height: auto;
-                background-color: transparent;
-                backdrop-filter: none;
-
-                .nav__links {
-                    flex-direction: row;
-                    font-size: 0.95rem;
-                    gap: 0.25rem;
-
-                    .links__link a {
-                        font-size: 0.95rem;
-                        padding: 0.5rem 0.875rem;
-                    }
-                }
+            &:last-child {
+                bottom: 0;
             }
         }
+    }
 
-        // ── Mobile menu button ─────────────────────────────────────────────
-        .content__resposive-nav {
-            display: block;
+    &.is-menu-open &__menu-icon span {
+        &:first-child {
+            transform: translateY(4.25px) rotate(45deg);
+        }
 
-            .menu__button {
-                background-color: transparent;
-                cursor: pointer;
-                padding: 0.5rem;
-                border-radius: var(--radius-sm);
-                transition: background-color $transition-normal;
-
-                &:hover {
-                    background-color: var(--glass-bg);
-                }
-
-                .icon {
-                    color: variables.$text-primary;
-                    font-size: 1.75rem;
-                    display: block;
-                }
-            }
-
-            @include notebook {
-                display: none;
-            }
+        &:last-child {
+            transform: translateY(-4.25px) rotate(-45deg);
         }
     }
 }
 
-// ─── Spin animation ───────────────────────────────────────────────────────────
-@keyframes spin {
-    from {
-        transform: rotate(0deg);
+// ─── Navigation ───────────────────────────────────────────────────────────────
+.site-nav {
+    // Mobile: full-height panel under the header, with its own scroll
+    position: fixed;
+    inset: var(--header-height) 0 0;
+    z-index: 99;
+    background-color: variables.$bg-primary;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+        opacity var(--dur-fast) var(--ease-out),
+        visibility 0s linear var(--dur-fast);
+
+    &.is-open {
+        visibility: visible;
+        opacity: 1;
+        transition:
+            opacity var(--dur-med) var(--ease-out),
+            visibility 0s;
     }
-    to {
-        transform: rotate(360deg);
+
+    &__scroller {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 2.5rem;
+        height: 100%;
+        padding: 1rem 4% calc(1.5rem + env(safe-area-inset-bottom));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__item,
+    &__footer {
+        opacity: 0;
+        transform: translateY(8px);
+        transition:
+            opacity var(--dur-fast) var(--ease-out),
+            transform var(--dur-fast) var(--ease-out);
+    }
+
+    &__item {
+        border-bottom: 1px solid var(--rule);
+    }
+
+    &.is-open &__item,
+    &.is-open &__footer {
+        opacity: 1;
+        transform: none;
+        transition-duration: var(--dur-slow);
+        transition-delay: calc(var(--i) * 35ms);
+    }
+
+    &__link {
+        display: flex;
+        align-items: baseline;
+        gap: 1rem;
+        min-height: 56px;
+        padding: 0.85rem 0;
+        font-family: variables.$display-font;
+        font-size: clamp(1.5rem, 6.5vw, 2rem);
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        color: variables.$text-secondary;
+        cursor: pointer;
+        transition: color var(--dur-fast) var(--ease-out);
+
+        &.is-active {
+            color: variables.$text-primary;
+
+            .site-nav__index {
+                color: variables.$accent-hover;
+            }
+        }
+
+        &:active {
+            color: variables.$text-primary;
+        }
+    }
+
+    &__index {
+        min-width: 1.5rem;
+        font-family: variables.$mono-font;
+        font-size: 0.78rem;
+        font-weight: 400;
+        letter-spacing: 0;
+        color: variables.$text-muted;
+    }
+
+    &__footer {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    &__email {
+        font-family: variables.$mono-font;
+        font-size: 0.85rem;
+        color: variables.$text-secondary;
+        overflow-wrap: anywhere;
+    }
+
+    &__social {
+        display: flex;
+        gap: 1.5rem;
+        font-size: 0.92rem;
+    }
+
+    // Short landscape phones: tighter rows so everything fits
+    @media (max-height: 520px) {
+        &__link {
+            min-height: 44px;
+            padding: 0.4rem 0;
+            font-size: 1.35rem;
+        }
+    }
+
+    // Desktop: inline row
+    @include notebook {
+        position: static;
+        background: none;
+        visibility: visible;
+        opacity: 1;
+        transition: none;
+
+        &__scroller {
+            display: block;
+            height: auto;
+            padding: 0;
+            overflow: visible;
+        }
+
+        &__footer {
+            display: none;
+        }
+
+        &__list {
+            flex-direction: row;
+            gap: 0.25rem;
+        }
+
+        &__item {
+            border: none;
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+
+        &__index {
+            display: none;
+        }
+
+        &__link {
+            position: relative;
+            align-items: center;
+            min-height: 44px;
+            padding: 0 0.75rem;
+            font-family: variables.$primary-font;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0;
+            color: variables.$text-muted;
+
+            // Underline that grows from the left
+            &::after {
+                content: '';
+                position: absolute;
+                right: 0.75rem;
+                bottom: 10px;
+                left: 0.75rem;
+                height: 1px;
+                background: currentColor;
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform var(--dur-med) var(--ease-out);
+            }
+
+            &.is-active {
+                color: variables.$text-primary;
+
+                &::after {
+                    background: variables.$accent-hover;
+                    transform: scaleX(1);
+                }
+            }
+
+            &:focus-visible {
+                color: variables.$text-primary;
+            }
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &__link:hover {
+                color: variables.$text-primary;
+
+                &::after {
+                    transform: scaleX(1);
+                }
+            }
+        }
     }
 }
