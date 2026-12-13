@@ -1,228 +1,181 @@
 @use '../../variables';
+@import '../../mixins';
 
-.main__apresentation {
-    grid-area: section-initial;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding-top: 70px;
-    position: relative;
-    overflow-x: hidden;
+// ─── Hero ─────────────────────────────────────────────────────────────────────
+.hero {
+    padding-top: var(--header-height);
 
-    // ── Main flex row ───────────────────────────────────────────────────
-    .apresentation__section {
-        width: min(92%, 1100px);
-        display: flex;
-        flex-direction: row;
-        gap: 5rem;
-        justify-content: space-between;
-        align-items: center;
-        padding: 3rem 0 2rem;
-        z-index: 1;
-        position: relative;
+    &__inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 3.5rem;
+        width: var(--page-width);
+        margin: 0 auto;
+        padding-block: clamp(3rem, 8vw, 6.5rem) clamp(3rem, 6vw, 4.5rem);
 
-        // The Reveal wrapper around featured projects
-        > .reveal-component:last-child {
-            flex-shrink: 0;
-        }
-
-        @media (max-width: 900px) {
-            flex-direction: column;
-            gap: 3rem;
-            padding-top: 2.5rem;
-
-            > .reveal-component:last-child {
-                width: 100%;
-            }
+        @include notebook {
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+            gap: 5rem;
+            align-items: end;
         }
     }
 
-    // ── Text column ────────────────────────────────────────────────────
-    .section__my-apresentation {
-        flex: 1;
-        min-width: 0;
+    &__intro {
         display: flex;
         flex-direction: column;
         gap: 1.5rem;
-
-        .reveal-component {
-            width: 100%;
-        }
-
-        @media (max-width: 900px) {
-            align-items: flex-start;
-            text-align: left;
-        }
+        min-width: 0;
     }
 
-    // ── Badge ──────────────────────────────────────────────────────────
-    .hero__badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.35rem 0.875rem;
-        background: rgba(16, 185, 129, 0.08);
-        border: 1px solid rgba(16, 185, 129, 0.22);
-        border-radius: 8px;
-        font-size: 0.78rem;
-        font-weight: 500;
-        color: variables.$accent-emerald;
-        width: fit-content;
-        letter-spacing: 0.02em;
-
-        .badge__dot {
-            width: 7px;
-            height: 7px;
-            background: variables.$accent-emerald;
-            border-radius: 50%;
-            flex-shrink: 0;
-            animation: pulse-dot 2s ease-in-out infinite;
-        }
-    }
-
-    @keyframes pulse-dot {
-        0%,
-        100% {
-            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
-        }
-        50% {
-            box-shadow: 0 0 0 5px rgba(16, 185, 129, 0);
-        }
-    }
-
-    // ── Greeting + Name block ──────────────────────────────────────────
-
-    .my-apresentation__name {
-        font-family: variables.$display-font;
-        font-size: clamp(2.6rem, 5.5vw, 4.2rem);
-        font-weight: 800;
-        line-height: 1.05;
-        letter-spacing: -0.03em;
-        color: variables.$text-primary;
-        width: 100%;
-    }
-
-    // ── Role line ──────────────────────────────────────────────────────
-    .my-apresentation__role {
-        font-size: clamp(1rem, 2.2vw, 1.3rem);
-        font-weight: 500;
-        color: variables.$text-secondary;
-        letter-spacing: -0.01em;
-        width: 100%;
-
-        .role__separator {
-            color: variables.$text-muted;
-            margin: 0 0.1rem;
-        }
-
-        .role__accent {
-            color: variables.$accent-hover;
-            font-weight: 600;
-        }
-    }
-
-    // ── Bio ────────────────────────────────────────────────────────────
-    .my-apresentation__about {
-        font-size: 1rem;
-        line-height: 1.8;
-        color: variables.$text-secondary;
-        max-width: 500px;
-        width: 100%;
-
-        strong {
-            color: variables.$text-primary;
-            font-weight: 600;
-        }
-
-        @media (max-width: 900px) {
-            max-width: 100%;
-        }
-    }
-
-    // ── CTA Row ────────────────────────────────────────────────────────
-    .hero__cta-row {
-        display: flex;
-        gap: 0.875rem;
-        flex-wrap: wrap;
-        width: 100%;
-
-        @media (max-width: 900px) {
-            justify-content: flex-start;
-        }
-    }
-
-    .cta-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.7rem 1.5rem;
-        border-radius: var(--radius-md);
-        font-size: 0.9rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.25s ease;
-        text-decoration: none;
-        white-space: nowrap;
-
-        .btn-icon {
-            font-size: 0.85em;
-            transition: transform 0.25s ease;
-        }
-        .btn-icon-left {
-            font-size: 0.95em;
-        }
-
-        &--primary {
-            background: variables.$gradient-accent;
-            color: #ffffff;
-            box-shadow: none;
-
-            &:hover {
-                transform: translateY(-2px);
-                box-shadow: none;
-                .btn-icon {
-                    transform: translateX(4px);
-                }
-            }
-        }
-
-        &--secondary {
-            background: var(--glass-bg);
-            color: variables.$text-primary;
-            border: 1px solid var(--glass-border);
-
-            &:hover {
-                background: rgba(255, 255, 255, 0.08);
-                border-color: rgba(7, 95, 228, 0.3);
-                transform: translateY(-2px);
-            }
-        }
-    }
-
-    // ── Social link (GitHub with username) ─────────────────────────────
-    .hero__social-row {
-        width: 100%;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem 1.5rem;
-    }
-
-    .social-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-size: 0.85rem;
+    &__kicker {
         font-family: variables.$mono-font;
+        font-size: 0.85rem;
         color: variables.$text-muted;
-        transition: color 0.2s ease;
+    }
 
-        svg {
-            font-size: 1.1rem;
+    &__name {
+        display: flex;
+        flex-direction: column;
+        font-family: variables.$display-font;
+        font-size: clamp(3.25rem, 8.5vw, 6.25rem);
+        font-weight: 600;
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+        color: variables.$text-primary;
+    }
+
+    // Mask for the rising words
+    &__name-line {
+        display: block;
+        overflow: hidden;
+        padding-bottom: 0.06em;
+    }
+
+    &__name-word {
+        display: inline-block;
+        will-change: transform;
+    }
+
+    &__lead {
+        max-width: 36ch;
+        font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+        line-height: 1.5;
+        letter-spacing: -0.01em;
+        color: variables.$text-secondary;
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 2.25rem;
+        padding-top: 0.25rem;
+    }
+
+    &__links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1.5rem;
+        font-size: 0.92rem;
+    }
+
+    // "Now" panel: plain facts on hairlines
+    &__now {
+        min-width: 0;
+    }
+
+    &__now-title {
+        padding-bottom: 0.85rem;
+        font-family: variables.$mono-font;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: variables.$text-muted;
+        border-bottom: 1px solid var(--rule-strong);
+    }
+
+    &__now-row {
+        display: grid;
+        grid-template-columns: 8rem minmax(0, 1fr);
+        gap: 1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--rule);
+
+        dt {
+            padding-top: 0.1rem;
+            font-family: variables.$mono-font;
+            font-size: 0.75rem;
+            color: variables.$text-muted;
         }
 
-        &:hover {
+        dd {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            font-size: 0.95rem;
+            line-height: 1.45;
             color: variables.$text-primary;
+
+            span + span {
+                font-size: 0.88rem;
+                color: variables.$text-secondary;
+            }
         }
+    }
+
+    &__stats {
+        width: var(--page-width);
+        margin: 0 auto;
+        padding-bottom: clamp(2.5rem, 6vw, 4rem);
+    }
+}
+
+// ─── Stats strip ──────────────────────────────────────────────────────────────
+.stats {
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-top: 1px solid var(--rule-strong);
+
+        @include notebook {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding: 1.5rem 1.25rem 0 0;
+
+        & + & {
+            @include notebook {
+                padding-left: 1.5rem;
+                border-left: 1px solid var(--rule);
+            }
+        }
+    }
+
+    &__figure {
+        order: -1;
+    }
+
+    &__value {
+        font-family: variables.$display-font;
+        font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: variables.$text-primary;
+    }
+
+    &__context {
+        font-family: variables.$mono-font;
+        font-size: 0.75rem;
+        color: variables.$text-muted;
+    }
+
+    &__label {
+        font-size: 0.9rem;
+        line-height: 1.4;
+        color: variables.$text-secondary;
     }
 }
