@@ -156,34 +156,37 @@
                     ]
                 },
                 "eduagenda": {
-                    "title": "EduAgenda — Education Management and Scheduling",
-                    "description": "Full-Stack class scheduling system with Clean Architecture, Google Calendar/Meet API integration and Gov.br accessibility (WCAG 2.1 AA).",
-                    "overview": "Platform that manages the full cycle of private lessons between tutors and students. Built with Clean Architecture, it integrates the Google Calendar API to create Google Meet rooms, a real-time anti-conflict scheduling engine, contract management with hour packages and a React and Vite interface based on the Gov.br Design System (WCAG 2.1 AA).",
-                    "features": [
-                        "Anti-Conflict Scheduling Engine — Processes availability and prevents double-booking",
-                        "Automatic Google Meet Rooms — Google Calendar API integration to create virtual rooms",
-                        "Catalog and Contract Management — Lesson packages and hour balance control with automated debit",
-                        "HttpOnly Cookie Security — Sessions protected against XSS with cryptographic tokens",
-                        "WCAG 2.1 AA Accessibility — Interface based on the Gov.br Design System with high contrast and explicit labels",
-                        "Sanitized Presentation Layer — Schema validation with Zod and async caching with TanStack Query"
-                    ],
                     "captions": [
-                        "Student Panel • Available Lessons and Bookings",
-                        "Teacher Panel • Subjects and Time Zone Settings",
-                        "Lessons Panel • Confirmation, Rescheduling and Cancellation"
+                        "EduAgenda's identity: a tile with a cut-out clock and the booked class in ipê yellow"
+                    ],
+                    "title": "EduAgenda — Students book. You teach.",
+                    "description": "Private class scheduling: the student picks a free slot and the teacher gets the event on Google Calendar with a Meet link.",
+                    "overview": "Private class scheduling where the student picks a free slot and the teacher gets the event on Google Calendar with a Meet link. It tracks class packages with a balance, prevents double booking, limits rescheduling and cancellation to 24 hours ahead and sends email reminders. Accessible interface following Brazil's gov.br design standard. Backend in Node.js, TypeScript, Express 5 and Prisma over PostgreSQL, with Redis and BullMQ queues; frontend in React 19, Vite and Tailwind.",
+                    "features": [
+                        "Student self-booking — Students see the teacher's free slots and book a class without back-and-forth messages",
+                        "Google Calendar and Meet — Every class becomes an event on the teacher's calendar, with a Meet link created through the Google Calendar API",
+                        "Packages with a balance — Class packages whose balance is updated on every booking",
+                        "No double booking — The same slot cannot be booked twice",
+                        "24-hour rule — Rescheduling and cancellation only up to 24 hours before the class",
+                        "Email reminders — Redis and BullMQ queues send reminders before each class",
+                        "Accessible, gov.br standard — React 19, Vite and Tailwind interface following the gov.br Design System"
                     ],
                     "metrics": [
                         {
-                            "label": "Architecture",
-                            "value": "Clean Architecture"
+                            "label": "Backend",
+                            "value": "Express 5 + Prisma"
                         },
                         {
-                            "label": "Video Conferencing",
-                            "value": "Google Meet API"
+                            "label": "Calendar",
+                            "value": "Google Calendar + Meet"
+                        },
+                        {
+                            "label": "Queues",
+                            "value": "Redis + BullMQ"
                         },
                         {
                             "label": "Accessibility",
-                            "value": "WCAG 2.1 AA (Gov.br)"
+                            "value": "gov.br standard"
                         }
                     ]
                 },

@@ -156,34 +156,37 @@
                     ]
                 },
                 "eduagenda": {
-                    "title": "EduAgenda — Gestão Educacional e Agendamento",
-                    "description": "Sistema Full-Stack de agendamento de aulas com Clean Architecture, integração Google Calendar/Meet API e acessibilidade Gov.br (WCAG 2.1 AA).",
-                    "overview": "Plataforma para orquestrar o ciclo completo de aulas particulares entre tutores e alunos. Com Clean Architecture, integra a Google Calendar API para gerar salas no Google Meet, um motor de agendamento anti-conflito em tempo real, gestão de contratos com pacotes de horas e uma interface em React e Vite baseada no Design System Gov.br (WCAG 2.1 AA).",
-                    "features": [
-                        "Motor de Agendamento Anti-Conflito — Processa a disponibilidade e impede agendamentos duplos (double-booking)",
-                        "Geração Automática Google Meet — Integração com a Google Calendar API para criar salas virtuais",
-                        "Gestão de Catálogo e Contratos — Criação de pacotes de aulas e controle de saldo de horas com débito automatizado",
-                        "Segurança com Cookies HttpOnly — Sessões protegidas contra XSS com tokens criptográficos",
-                        "Acessibilidade WCAG 2.1 AA — Interface baseada no Design System Gov.br com alto contraste e labels explícitos",
-                        "Camada de Apresentação Sanitizada — Validação de schemas com Zod e cache assíncrono via TanStack Query"
-                    ],
                     "captions": [
-                        "Painel do Aluno • Gestão de Aulas Disponíveis e Agendamentos",
-                        "Painel do Professor • Configuração de Matérias e Fuso Horário",
-                        "Painel de Aulas • Confirmação, Remarcação e Cancelamento"
+                        "Identidade do EduAgenda: azulejo com relógio vazado e a aula marcada em amarelo-ipê"
+                    ],
+                    "title": "EduAgenda — O aluno marca. Você ensina.",
+                    "description": "Agenda de aulas particulares: o aluno escolhe um horário livre e o professor recebe o evento no Google Calendar com link do Meet.",
+                    "overview": "Agenda de aulas particulares em que o aluno escolhe um horário livre e o professor recebe o evento no Google Calendar com link do Meet. Controla pacotes de aulas com saldo, impede marcação dupla, limita remarcação e cancelamento a 24h antes e envia lembretes por e-mail. Interface acessível no padrão gov.br. Backend em Node.js, TypeScript, Express 5 e Prisma sobre PostgreSQL, com filas em Redis e BullMQ; frontend em React 19, Vite e Tailwind.",
+                    "features": [
+                        "Marcação pelo aluno — O aluno vê os horários livres do professor e marca a aula sem troca de mensagens",
+                        "Google Calendar e Meet — Cada aula vira evento na agenda do professor, com link do Meet gerado pela Google Calendar API",
+                        "Pacotes com saldo — Pacotes de aulas com saldo controlado a cada marcação",
+                        "Sem marcação dupla — O mesmo horário não pode ser reservado duas vezes",
+                        "Regra de 24h — Remarcação e cancelamento só até 24 horas antes da aula",
+                        "Lembretes por e-mail — Filas em Redis e BullMQ enviam os lembretes antes de cada aula",
+                        "Acessível no padrão gov.br — Interface em React 19, Vite e Tailwind seguindo o Design System gov.br"
                     ],
                     "metrics": [
                         {
-                            "label": "Arquitetura",
-                            "value": "Clean Architecture"
+                            "label": "Backend",
+                            "value": "Express 5 + Prisma"
                         },
                         {
-                            "label": "Videoconferência",
-                            "value": "Google Meet API"
+                            "label": "Agenda",
+                            "value": "Google Calendar + Meet"
+                        },
+                        {
+                            "label": "Filas",
+                            "value": "Redis + BullMQ"
                         },
                         {
                             "label": "Acessibilidade",
-                            "value": "WCAG 2.1 AA (Gov.br)"
+                            "value": "Padrão gov.br"
                         }
                     ]
                 },

@@ -3,11 +3,9 @@ import type { Project, ProjectCategory } from '@/types/project';
 import type { Image } from '@/types/image';
 import type { Technologie } from '@/types/technologie';
 import {
-    CSS,
     DOCKER,
     FASTAPI,
     JAVA,
-    NEXTJS,
     NODEJS,
     POSTGRESQL,
     PYTHON,
@@ -57,14 +55,11 @@ const projectsData: ProjectData[] = [
     {
         id: 'eduagenda',
         category: 'PLATFORM',
-        image: { url: 'projects/eduagenda.png?v=2' },
+        image: { url: 'projects/eduagenda.svg' },
         date: new Date('2026-06-15'),
-        technologies: [REACT, NEXTJS, NODEJS, RABBITMQ, CSS],
-        screenshots: [
-            'projects/screenshots/eduagenda-student.png',
-            'projects/screenshots/eduagenda-teacher.png',
-            'projects/screenshots/eduagenda-classes.png',
-        ],
+        url: 'https://github.com/devrafaelsoares/eduagenda',
+        technologies: [TYPESCRIPT, NODEJS, POSTGRESQL, REACT],
+        screenshots: ['projects/screenshots/eduagenda-capa.svg'],
     },
     {
         id: 'url_shortener',
