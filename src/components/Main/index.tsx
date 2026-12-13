@@ -6,18 +6,16 @@ import Experiences from './components/Experiences';
 import Projects from './components/Projects';
 import '@/assets/styles/components/main/_index.scss';
 import ScrollToTop from '@/components/ScroolTop';
-import { FaArrowAltCircleUp } from 'react-icons/fa';
 
 export default function Index(): ReactElement {
     return (
-        <main className='container__main'>
+        <main id='content' className='container__main' tabIndex={-1}>
             <Apresentation />
             <About />
-            <Skills />
             <Experiences />
             <Projects />
-            <ScrollToTop component={<FaArrowAltCircleUp />} smooth />
+            <Skills />
+            <ScrollToTop />
         </main>
     );
 }
-// EOF

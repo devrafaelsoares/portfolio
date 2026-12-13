@@ -2,33 +2,49 @@
 
 .scroll-to-top {
     position: fixed;
-    right: 1.5rem;
-    bottom: 2rem;
-    z-index: 200;
+    right: clamp(1rem, 3vw, 2rem);
+    bottom: clamp(1rem, 3vw, 2rem);
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    font-size: 0.9rem;
+    color: variables.$text-secondary;
+    background: variables.$bg-secondary;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-md);
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 1px solid variables.$border-color;
-    border-radius: var(--radius-sm);
-    background: rgba(variables.$bg-secondary, 0.9);
-    backdrop-filter: blur(12px);
-    color: variables.$text-muted;
-    font-size: 1.2rem;
-    transition: all 0.25s ease;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition:
+        opacity var(--dur-med) var(--ease-out),
+        transform var(--dur-med) var(--ease-out),
+        color var(--dur-fast) var(--ease-out),
+        border-color var(--dur-fast) var(--ease-out),
+        visibility 0s linear var(--dur-med);
 
-    &:hover {
-        color: variables.$accent-hover;
-        border-color: variables.$accent;
-        background: rgba(7, 95, 228, 0.12);
-        transform: translateY(-3px);
-        box-shadow: none;
+    &.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition:
+            opacity var(--dur-med) var(--ease-out),
+            transform var(--dur-med) var(--ease-out),
+            color var(--dur-fast) var(--ease-out),
+            border-color var(--dur-fast) var(--ease-out),
+            visibility 0s;
     }
 
-    &:active {
-        transform: scale(0.95);
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            color: variables.$text-primary;
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+    }
+
+    &.is-visible:active {
+        transform: scale(0.97);
     }
 }

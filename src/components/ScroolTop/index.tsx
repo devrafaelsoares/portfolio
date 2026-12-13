@@ -1,70 +1,40 @@
-import type { HTMLAttributes } from 'react';
-import { useState, useEffect, Fragment } from 'react';
-import { FaArrowAltCircleUp } from 'react-icons/fa';
-
+import { useEffect, useState } from 'react';
+import { FaArrowUp } from 'react-icons/fa6';
+import { useTranslation } from 'react-i18next';
+import classnames from 'classnames';
 import '@/assets/styles/components/_scrool-top.scss';
 
-type Props = HTMLAttributes<HTMLButtonElement> & {
-    top?: number;
-    smooth?: boolean;
-    svgPath?: string;
-    viewBox?: string;
-    component?: JSX.Element;
-    width?: string;
-    height?: string;
+type Props = {
+    /** Distance scrolled (in viewport heights) before the button shows */
+    threshold?: number;
 };
 
-function scrollToTop(smooth: boolean = false) {
-    if (smooth) {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth',
-        });
-    } else {
-        document.documentElement.scrollTop = 0;
-    }
-}
-
-export default function ScrollToTop({
-    top = 20,
-    className = '',
-    color = 'black',
-    smooth = false,
-    component = <FaArrowAltCircleUp />,
-    viewBox = '0 0 256 256',
-    svgPath = 'M222.138,91.475l-89.6-89.6c-2.5-2.5-6.551-2.5-9.051,0l-89.6,89.6c-2.5,2.5-2.5,6.551,0,9.051s6.744,2.5,9.244,0L122,21.85  V249.6c0,3.535,2.466,6.4,6,6.4s6-2.865,6-6.4V21.85l78.881,78.676c1.25,1.25,2.992,1.875,4.629,1.875s3.326-0.625,4.576-1.875  C224.586,98.025,224.638,93.975,222.138,91.475z',
-    width = '28',
-    height = '28',
-    ...props
-}: Props) {
+export default function ScrollToTop({ threshold = 1 }: Props) {
     const [visible, setVisible] = useState(false);
+    const { t } = useTranslation();
 
     useEffect(() => {
-        const onScroll = () => {
-            setVisible(document.documentElement.scrollTop >= top);
-        };
+        const onScroll = () => setVisible(window.scrollY > window.innerHeight * threshold);
         onScroll();
-        document.addEventListener('scroll', onScroll);
-        return () => document.removeEventListener('scroll', onScroll);
-    }, [top]);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, [threshold]);
+
+    const scrollToTop = () => {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    };
 
     return (
-        <Fragment>
-            {visible && (
-                <button
-                    className={`scroll-to-top ${className}`}
-                    onClick={() => scrollToTop(smooth)}
-                    aria-label='Voltar ao topo'
-                    {...props}
-                >
-                    {component || (
-                        <svg width={width} height={height} fill={color} viewBox={viewBox}>
-                            <path d={svgPath} />
-                        </svg>
-                    )}
-                </button>
-            )}
-        </Fragment>
+        <button
+            type='button'
+            className={classnames('scroll-to-top', { 'is-visible': visible })}
+            onClick={scrollToTop}
+            aria-label={t('a11y.back_to_top')}
+            tabIndex={visible ? 0 : -1}
+            aria-hidden={!visible}
+        >
+            <FaArrowUp aria-hidden='true' />
+        </button>
     );
 }
-// EOF

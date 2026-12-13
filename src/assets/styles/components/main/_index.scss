@@ -1,30 +1,76 @@
 @use '../../variables';
 @import '../../mixins';
 @import './section-apresentation';
-@import './featured-projects';
 @import './section-about-me';
 @import './section-skills';
-@import './section-experiences';
-@import './section-projects';
 
-// ─── Main container ───────────────────────────────────────────────────────────
-.container__main {
+.container__main:focus {
+    outline: none;
+}
+
+// ─── Section: numbered rail on the left, content on the right ────────────────
+.section {
     display: grid;
-    grid-area: main;
-    grid-template-areas: variables.$main-layout;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    width: var(--page-width);
+    margin: 0 auto;
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+    position: relative;
 
-    .section {
-        .section-title {
-            font-family: variables.$display-font;
-            font-size: clamp(1.6rem, 3vw, 2.25rem);
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            color: variables.$text-primary;
+    @include notebook {
+        grid-template-columns: 13rem minmax(0, 1fr);
+        gap: 3rem;
+
+        // The rail heading stays in view while the section scrolls
+        > .reveal-component {
+            align-self: start;
+            position: sticky;
+            top: calc(var(--header-height) + 2rem);
         }
     }
 
-    .section__content {
-        width: min(92%, 1100px);
-        margin: 0 auto 2.5rem;
+    &__rule {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 1px;
+        background: var(--rule-strong);
+        transform-origin: left;
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+        min-width: 0;
+    }
+}
+
+.section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    &__index {
+        font-family: variables.$mono-font;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: variables.$accent-hover;
+    }
+
+    &__title {
+        font-family: variables.$display-font;
+        font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        color: variables.$text-primary;
+    }
+
+    &__aside {
+        font-size: 0.9rem;
+        color: variables.$text-muted;
     }
 }
