@@ -1,303 +1,355 @@
 @use '../variables';
 
-// ─── Filter Tabs ──────────────────────────────────────────────────────────────
-.projects__filter-container {
-    width: min(92%, 1100px);
-    margin: 0 auto 2.5rem;
-}
-
-.projects__filters {
+// ─── More projects ────────────────────────────────────────────────────────────
+.projects__more {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.75rem;
+    flex-direction: column;
+    margin-top: 1.5rem;
 }
 
-.projects__filter-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.4rem 0;
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: variables.$text-muted;
-    background: transparent;
-    border-bottom: 2px solid transparent;
-    cursor: pointer;
-    transition:
-        color 0.2s ease,
-        border-color 0.2s ease;
-
-    .filter-count {
-        font-family: variables.$mono-font;
-        font-size: 0.78rem;
-    }
-
-    &:hover {
-        color: variables.$text-primary;
-    }
-
-    &.is-active {
-        color: variables.$text-primary;
-        border-bottom-color: variables.$accent;
-    }
-}
-
-// ─── Project list ─────────────────────────────────────────────────────────────
-.projects__list {
-    width: min(92%, 1100px);
-    margin: 0 auto;
-}
-
-.projects__year-group {
-    display: grid;
-    grid-template-columns: 7rem minmax(0, 1fr);
-    gap: 1.5rem;
-    padding-top: 1.75rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-
-    @media (max-width: 640px) {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 0.5rem;
-    }
-}
-
-.projects__year {
+.projects__subtitle {
+    padding-bottom: 0.85rem;
     font-family: variables.$mono-font;
-    font-size: 0.95rem;
+    font-size: 0.8rem;
     font-weight: 500;
     color: variables.$text-muted;
+    border-bottom: 1px solid var(--rule-strong);
 }
 
 .projects__rows {
-    display: grid;
-    padding-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+
+    > li {
+        border-bottom: 1px solid var(--rule);
+    }
 }
 
 .project-row {
     display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr);
-    gap: 1.75rem;
-    padding: 0 0 1.75rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    width: 100%;
+    padding: 1.5rem 0;
+    text-align: left;
+    background: transparent;
     cursor: pointer;
+    transition: transform var(--dur-fast) var(--ease-out);
 
-    &:focus-visible {
-        outline: 2px solid variables.$accent-hover;
-        outline-offset: 4px;
+    @media (min-width: 760px) {
+        grid-template-columns: 2rem 12rem minmax(0, 1fr);
+        gap: 1.5rem;
     }
 
-    &:hover {
-        .project-row__title {
+    &__index {
+        display: none;
+        padding-top: 0.15rem;
+        font-family: variables.$mono-font;
+        font-size: 0.75rem;
+        color: variables.$text-muted;
+
+        @media (min-width: 760px) {
+            display: block;
+        }
+    }
+
+    &:active {
+        transform: scale(0.995);
+    }
+
+    &:focus-visible {
+        outline-offset: 6px;
+    }
+
+    &__media {
+        display: block;
+        overflow: hidden;
+        aspect-ratio: 16 / 10;
+        background: variables.$bg-secondary;
+        border: 1px solid var(--rule);
+        border-radius: var(--radius-md);
+    }
+
+    &__image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform var(--dur-slow) var(--ease-out);
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        min-width: 0;
+    }
+
+    &__meta {
+        font-family: variables.$mono-font;
+        font-size: 0.75rem;
+        color: variables.$text-muted;
+    }
+
+    &__title {
+        font-family: variables.$display-font;
+        font-size: 1.2rem;
+        font-weight: 600;
+        line-height: 1.3;
+        letter-spacing: -0.015em;
+        color: variables.$text-primary;
+        transition: color var(--dur-fast) var(--ease-out);
+    }
+
+    &__text {
+        display: -webkit-box;
+        max-width: 64ch;
+        overflow: hidden;
+        font-size: 0.95rem;
+        line-height: 1.55;
+        color: variables.$text-secondary;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+    }
+
+    &__footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1.5rem;
+        margin-top: 0.5rem;
+    }
+
+    &__techs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 0;
+        font-family: variables.$mono-font;
+        font-size: 0.75rem;
+        color: variables.$text-muted;
+
+        > span + span::before {
+            content: '·';
+            margin: 0 0.5rem;
+            color: rgba(255, 255, 255, 0.25);
+        }
+    }
+
+    &__action {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: variables.$text-muted;
+        transition: color var(--dur-fast) var(--ease-out);
+
+        svg {
+            font-size: 0.8em;
+            transition: transform var(--dur-med) var(--ease-out);
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover &__image {
+            transform: scale(1.03);
+        }
+
+        &:hover &__title,
+        &:hover &__action {
             color: variables.$accent-hover;
         }
 
-        .project-row__action svg {
+        &:hover &__action svg {
             transform: translateX(3px);
         }
-
-        .project-row__image {
-            border-color: rgba(255, 255, 255, 0.25);
-        }
     }
 
-    @media (max-width: 760px) {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 1rem;
+    &:focus-visible &__title,
+    &:focus-visible &__action {
+        color: variables.$accent-hover;
     }
-}
 
-.project-row__image {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 6px;
-    transition: border-color 0.2s ease;
-}
-
-.project-row__body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    min-width: 0;
-}
-
-.project-row__meta {
-    font-family: variables.$mono-font;
-    font-size: 0.78rem;
-    color: variables.$text-muted;
-}
-
-.project-row__title {
-    font-family: variables.$display-font;
-    font-size: 1.2rem;
-    font-weight: 600;
-    line-height: 1.3;
-    color: variables.$text-primary;
-    transition: color 0.2s ease;
-}
-
-.project-row__text {
-    max-width: 65ch;
-    font-size: 0.95rem;
-    line-height: 1.55;
-    color: variables.$text-secondary;
-}
-
-.project-row__footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1.5rem;
-    margin-top: 0.4rem;
-}
-
-.project-row__techs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-
-    img {
-        width: auto;
-        height: 1.15rem;
+    &:focus-visible &__action svg {
+        transform: translateX(3px);
     }
 }
 
-.project-row__action {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.88rem;
-    font-weight: 500;
-    color: variables.$accent-hover;
-
-    svg {
-        font-size: 0.8em;
-        transition: transform 0.2s ease;
+@media (prefers-reduced-motion: reduce) {
+    .project-row:hover .project-row__image {
+        transform: none;
     }
 }
 
-// ── Project Modal ─────────────────────────────────────────────────────────────
+// ── Project modal ────────────────────────────────────────────────────────────
+// Mobile/tablet: full-screen sheet, top bar pinned, everything scrolls.
+// Desktop (≥1024px): two columns — large stage on the left, details panel on
+// the right with its own scroll; the dialog never exceeds the viewport.
 .project-modal__backdrop {
     position: fixed;
     inset: 0;
     z-index: 1000;
     display: flex;
+    align-items: center;
     justify-content: center;
-    align-items: flex-start;
-    padding: 2rem 1rem;
-    overflow-y: auto;
-    background: rgba(5, 7, 10, 0.82);
-    animation: modalFadeIn 0.15s ease;
+    background: rgba(5, 7, 10, 0.86);
+    overscroll-behavior: contain;
 
-    @media (prefers-reduced-motion: reduce) {
-        animation: none;
-    }
-
-    @media (max-width: 640px) {
-        padding: 0;
+    @media (min-width: 1024px) {
+        padding: 2rem;
     }
 }
 
 .project-modal {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
-    width: min(100%, 880px);
-    padding: 2rem;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: variables.$bg-secondary;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
+    -webkit-overflow-scrolling: touch;
 
-    @media (max-width: 640px) {
-        min-height: 100%;
-        padding: 1.25rem 1rem 2rem;
-        border: none;
-        border-radius: 0;
-        gap: 1.5rem;
-    }
-
-    h3 {
-        margin-bottom: 0.75rem;
-        font-family: variables.$display-font;
-        font-size: 1.1rem;
-        font-weight: 600;
-        color: variables.$text-primary;
+    @media (min-width: 1024px) {
+        display: grid;
+        grid-template-areas:
+            'stage bar'
+            'stage panel';
+        grid-template-columns: minmax(0, 1.6fr) minmax(22rem, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        width: min(1280px, 100%);
+        height: min(860px, 100%);
+        overflow: hidden;
+        border: 1px solid var(--rule-strong);
+        border-radius: var(--radius-md);
+        box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.6);
     }
 }
 
-.project-modal__header {
+// ── Top bar ──────────────────────────────────────────────────────────────────
+.project-modal__bar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: flex-start;
     gap: 1rem;
+    min-height: 56px;
+    padding: 0.35rem 0.5rem 0.35rem 1.25rem;
+    background: variables.$bg-secondary;
+    border-bottom: 1px solid var(--rule);
+
+    @media (min-width: 1024px) {
+        grid-area: bar;
+        position: static;
+        padding: 0.5rem 0.75rem 0.5rem 2rem;
+    }
 }
 
 .project-modal__meta {
-    margin-bottom: 0.4rem;
     font-family: variables.$mono-font;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     color: variables.$text-muted;
 }
 
-.project-modal__title {
-    font-family: variables.$display-font;
-    font-size: clamp(1.4rem, 3vw, 1.9rem);
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-    color: variables.$text-primary;
-}
-
 .project-modal__close {
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 0.6rem;
     font-size: 1.05rem;
     color: variables.$text-secondary;
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 6px;
+    border-radius: var(--radius-md);
     cursor: pointer;
+    transition:
+        color var(--dur-fast) var(--ease-out),
+        transform var(--dur-fast) var(--ease-out);
 
-    &:hover {
-        color: variables.$text-primary;
-        border-color: rgba(255, 255, 255, 0.35);
+    &:active {
+        transform: scale(0.96);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            color: variables.$text-primary;
+        }
     }
 }
 
-.project-modal__gallery {
+.project-modal__kbd {
+    display: none;
+    padding: 0.1rem 0.35rem;
+    font-family: variables.$mono-font;
+    font-size: 0.68rem;
+    color: variables.$text-muted;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-sm);
+
+    @media (hover: hover) and (pointer: fine) {
+        display: inline-block;
+    }
+}
+
+// ── Stage ────────────────────────────────────────────────────────────────────
+.project-modal__stage {
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
+    gap: 0.75rem;
     min-width: 0;
+    padding: 1rem 1rem 0;
+
+    @media (min-width: 640px) {
+        padding: 1.5rem 1.5rem 0;
+    }
+
+    @media (min-width: 1024px) {
+        grid-area: stage;
+        min-height: 0;
+        padding: 1.5rem;
+        background: #0c0f12;
+        border-right: 1px solid var(--rule);
+    }
 }
 
 .project-modal__viewer {
     position: relative;
-    aspect-ratio: 16 / 9;
-    background: #0c0f12;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 6px;
+    aspect-ratio: 16 / 10;
     overflow: hidden;
+    background: #0c0f12;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+    touch-action: pan-y;
+    user-select: none;
 
-    img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
+    @media (min-width: 1024px) {
+        flex: 1;
+        aspect-ratio: auto;
+        min-height: 0;
     }
 }
 
-.project-modal__cover {
+.project-modal__shot {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 6px;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 260ms var(--ease-out);
+
+    &.is-active {
+        opacity: 1;
+    }
+
+    &.is-cover {
+        object-fit: cover;
+    }
 }
 
 .project-modal__nav {
@@ -305,43 +357,66 @@
     top: 50%;
     display: grid;
     place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 44px;
+    height: 44px;
     font-size: 0.85rem;
     color: #ffffff;
-    background: rgba(12, 15, 18, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 6px;
+    background: rgba(12, 15, 18, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-md);
     transform: translateY(-50%);
     cursor: pointer;
-
-    &:hover {
-        background: variables.$accent;
-        border-color: variables.$accent;
-    }
+    transition:
+        background-color var(--dur-fast) var(--ease-out),
+        opacity var(--dur-fast) var(--ease-out);
 
     &--prev {
-        left: 0.6rem;
+        left: 0.75rem;
     }
 
     &--next {
-        right: 0.6rem;
+        right: 0.75rem;
+    }
+
+    &:active {
+        transform: translateY(-50%) scale(0.95);
+    }
+
+    // On touch, swipe is the main gesture: keep buttons but quieter
+    @media (pointer: coarse) {
+        opacity: 0.75;
+    }
+
+    // On desktop, arrows appear when the pointer is over the image
+    @media (hover: hover) and (pointer: fine) {
+        opacity: 0;
+
+        .project-modal__viewer:hover &,
+        &:focus-visible {
+            opacity: 1;
+        }
+
+        &:hover {
+            background: variables.$accent;
+            border-color: variables.$accent;
+        }
     }
 }
 
 .project-modal__caption {
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
     gap: 1rem;
     font-size: 0.88rem;
-    line-height: 1.4;
+    line-height: 1.45;
     color: variables.$text-secondary;
 }
 
 .project-modal__counter {
     flex-shrink: 0;
     font-family: variables.$mono-font;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     color: variables.$text-muted;
 }
 
@@ -350,81 +425,144 @@
     gap: 0.5rem;
     padding: 2px;
     overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
 }
 
 .project-modal__thumb {
-    flex: 0 0 5.5rem;
-    aspect-ratio: 16 / 9;
+    flex: 0 0 6rem;
+    aspect-ratio: 16 / 10;
     padding: 0;
-    background: #0c0f12;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 4px;
     overflow: hidden;
+    background: #0c0f12;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-sm);
+    opacity: 0.55;
     cursor: pointer;
+    scroll-snap-align: start;
+    transition:
+        opacity var(--dur-fast) var(--ease-out),
+        border-color var(--dur-fast) var(--ease-out);
 
     img {
-        display: block;
         width: 100%;
         height: 100%;
         object-fit: cover;
+        object-position: top;
     }
 
-    &:hover {
-        border-color: rgba(255, 255, 255, 0.4);
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            opacity: 0.9;
+        }
     }
 
     &.is-active {
+        opacity: 1;
         border-color: variables.$accent-hover;
-        box-shadow: 0 0 0 1px variables.$accent-hover;
     }
 }
 
-.project-modal__metrics {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-    gap: 1rem 1.5rem;
-    padding: 1.1rem 0;
-    border-block: 1px solid rgba(255, 255, 255, 0.08);
+// ── Details panel ────────────────────────────────────────────────────────────
+.project-modal__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1.5rem 1.25rem calc(2.5rem + env(safe-area-inset-bottom));
 
-    dt {
-        margin-bottom: 0.25rem;
+    @media (min-width: 640px) {
+        padding-inline: 1.5rem;
+    }
+
+    @media (min-width: 1024px) {
+        grid-area: panel;
+        min-height: 0;
+        padding: 1.75rem 2rem 2.5rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+    }
+
+    h3 {
+        margin-bottom: 0.85rem;
         font-family: variables.$mono-font;
         font-size: 0.78rem;
+        font-weight: 500;
+        color: variables.$text-muted;
+    }
+}
+
+.project-modal__title {
+    font-family: variables.$display-font;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: variables.$text-primary;
+}
+
+.project-modal__link {
+    align-self: flex-start;
+    margin-top: -1rem;
+}
+
+.project-modal__metrics {
+    border-top: 1px solid var(--rule-strong);
+
+    > div {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--rule);
+    }
+
+    dt {
+        font-family: variables.$mono-font;
+        font-size: 0.75rem;
         color: variables.$text-muted;
     }
 
     dd {
-        font-size: 1rem;
-        font-weight: 600;
-        line-height: 1.35;
+        font-size: 0.92rem;
+        font-weight: 500;
+        text-align: right;
         color: variables.$text-primary;
     }
 }
 
 .project-modal__text {
-    max-width: 70ch;
-    font-size: 1rem;
+    max-width: 68ch;
+    font-size: 0.98rem;
     line-height: 1.65;
     color: variables.$text-secondary;
 }
 
 .project-modal__features {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.1rem 2rem;
+    display: flex;
+    flex-direction: column;
     list-style: none;
 
-    @media (max-width: 640px) {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
     li {
-        display: flex;
-        flex-direction: column;
-        gap: 0.2rem;
-        font-size: 0.93rem;
+        display: grid;
+        grid-template-columns: 1.75rem minmax(0, 1fr);
+        gap: 0.5rem;
+        padding: 0.75rem 0;
+        font-size: 0.92rem;
         line-height: 1.5;
         color: variables.$text-secondary;
+        border-top: 1px solid var(--rule);
+
+        > span:last-child {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
     }
 
     strong {
@@ -433,48 +571,30 @@
     }
 }
 
+.project-modal__feature-index {
+    padding-top: 0.15rem;
+    font-family: variables.$mono-font;
+    font-size: 0.72rem;
+    color: variables.$text-muted;
+}
+
 .project-modal__techs {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem 1.5rem;
+    gap: 0.6rem 1.5rem;
+    list-style: none;
 
-    span {
+    li {
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
-        font-size: 0.95rem;
+        font-size: 0.92rem;
         font-weight: 500;
         color: variables.$text-primary;
     }
 
     img {
         width: auto;
-        height: 1.2rem;
-    }
-}
-
-.project-modal__link {
-    align-self: flex-start;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.65rem 1.25rem;
-    font-weight: 600;
-    color: #ffffff;
-    background: variables.$accent;
-    border-radius: 6px;
-    text-decoration: none;
-
-    svg {
-        font-size: 0.8em;
-    }
-}
-
-@keyframes modalFadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
+        height: 1.1rem;
     }
 }
