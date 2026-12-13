@@ -1,7 +1,7 @@
 @use './variables';
 @import './mixins';
 
-// ─── CSS Custom Properties ────────────────────────────────────────────────────
+// ─── Design tokens ────────────────────────────────────────────────────────────
 :root {
     --bg-primary: #{variables.$bg-primary};
     --bg-secondary: #{variables.$bg-secondary};
@@ -15,11 +15,30 @@
     --text-muted: #{variables.$text-muted};
     --border: #{variables.$border-color};
     --border-subtle: #{variables.$border-subtle};
-    --radius-sm: 4px;
-    --radius-md: 6px;
-    --radius-lg: 8px;
-    --glass-bg: rgba(255, 255, 255, 0.04);
-    --glass-border: rgba(255, 255, 255, 0.08);
+
+    // Hairlines (thin rules instead of boxes)
+    --rule: rgba(255, 255, 255, 0.08);
+    --rule-strong: rgba(255, 255, 255, 0.16);
+
+    // Radii: nearly square corners
+    --radius-sm: 2px;
+    --radius-md: 4px;
+    --radius-lg: 4px;
+
+    // Motion: one curve, three durations
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --dur-fast: 140ms;
+    --dur-med: 200ms;
+    --dur-slow: 280ms;
+
+    // Layout
+    --page-width: min(92%, 1120px);
+    --header-height: 64px;
+
+    // Legacy (kept so older selectors keep compiling)
+    --glass-bg: transparent;
+    --glass-border: var(--rule);
     --shadow-glow: none;
 }
 
@@ -31,53 +50,67 @@
     border: none;
     padding: 0;
     box-sizing: border-box;
-    font-family: variables.$primary-font;
 }
 
-// ─── HTML & Body ──────────────────────────────────────────────────────────────
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
-    overflow-x: hidden; // Prevent horizontal scroll from layout bugs
+    scroll-padding-top: calc(var(--header-height) + 1.5rem);
+    overflow-x: hidden;
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+
+    @media (prefers-reduced-motion: reduce) {
+        scroll-behavior: auto;
+    }
 }
 
 body {
     overflow-x: hidden;
+    font-family: variables.$primary-font;
+    font-size: 1rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
 }
 
-body:has(.active-menu-responsive) {
-    overflow-y: hidden;
-    min-height: 100vh;
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
 
-    @include notebook {
-        overflow-y: auto;
-    }
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
 }
 
 // ─── Scrollbar ────────────────────────────────────────────────────────────────
-::-webkit-scrollbar {
-    width: 5px;
-}
-::-webkit-scrollbar-track {
-    background: variables.$bg-secondary;
-}
-::-webkit-scrollbar-thumb {
-    background: rgba(7, 95, 228, 0.5);
-    border-radius: 3px;
-    &:hover {
-        background: variables.$accent;
-    }
+html {
+    scrollbar-color: rgba(255, 255, 255, 0.18) variables.$bg-primary;
+    scrollbar-width: thin;
 }
 
 // ─── Selection ────────────────────────────────────────────────────────────────
 ::selection {
-    background: rgba(7, 95, 228, 0.25);
+    background: rgba(7, 95, 228, 0.35);
     color: variables.$text-primary;
 }
 
-// ─── Base Elements ────────────────────────────────────────────────────────────
+// ─── Base elements ────────────────────────────────────────────────────────────
 ul {
     list-style: none;
 }
@@ -85,10 +118,224 @@ ul {
 a {
     text-decoration: none;
     color: variables.$text-primary;
-    transition: color variables.$transition-fast;
 }
 
-input::-ms-reveal,
-input::-ms-clear {
-    display: none;
+// ─── Focus: one visible ring everywhere ───────────────────────────────────────
+:focus-visible {
+    outline: 2px solid variables.$accent-hover;
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+// ─── Screen-reader only ───────────────────────────────────────────────────────
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+// ─── Skip link ────────────────────────────────────────────────────────────────
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 1100;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: variables.$accent;
+    border-radius: var(--radius-md);
+    transform: translateY(-200%);
+
+    &:focus-visible {
+        transform: none;
+    }
+}
+
+// ─── Buttons: typographic calls to action ────────────────────────────────────
+// No filled boxes or pills. A strong label sitting on a hairline; on hover the
+// line fills with the accent from the left and the arrow nudges forward.
+.btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    padding: 0.5rem 0;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    text-decoration: none;
+    background: transparent;
+    cursor: pointer;
+    transition:
+        color var(--dur-fast) var(--ease-out),
+        transform var(--dur-fast) var(--ease-out);
+
+    // Resting hairline
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        bottom: 4px;
+        left: 0;
+        height: 1px;
+    }
+
+    &::before {
+        background: var(--rule-strong);
+    }
+
+    // Accent line that grows from the left
+    &::after {
+        background: variables.$accent-hover;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform var(--dur-slow) var(--ease-out);
+    }
+
+    svg {
+        flex-shrink: 0;
+        font-size: 0.85em;
+        transition: transform var(--dur-med) var(--ease-out);
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
+
+    &[disabled],
+    &[aria-disabled='true'] {
+        opacity: 0.5;
+        pointer-events: none;
+    }
+
+    &__meta {
+        font-family: variables.$mono-font;
+        font-size: 0.75rem;
+        font-weight: 400;
+        color: variables.$text-muted;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover::after {
+            transform: scaleX(1);
+        }
+
+        &:hover .btn__arrow {
+            transform: translateX(3px);
+        }
+
+        &:hover .btn__arrow--down {
+            transform: translateY(2px);
+        }
+    }
+
+    &:focus-visible::after {
+        transform: scaleX(1);
+    }
+
+    // Primary: the accent line is already drawn
+    &--primary {
+        color: variables.$text-primary;
+
+        &::after {
+            transform: scaleX(1);
+        }
+
+        .btn__arrow {
+            color: variables.$accent-hover;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                color: variables.$accent-hover;
+            }
+        }
+    }
+
+    // Secondary: neutral label
+    &--secondary {
+        color: variables.$text-primary;
+    }
+
+    // Ghost: text only
+    &--ghost {
+        padding-inline: 0.25rem;
+        color: variables.$text-secondary;
+
+        &::before,
+        &::after {
+            display: none;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                color: variables.$text-primary;
+            }
+        }
+    }
+
+    // Square icon button
+    &--icon {
+        width: 44px;
+        padding: 0;
+    }
+}
+
+// ─── Text link: underline that grows from the left ────────────────────────────
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    color: variables.$text-secondary;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 calc(100% - 10px);
+    background-size: 0% 1px;
+    transition:
+        color var(--dur-fast) var(--ease-out),
+        background-size var(--dur-med) var(--ease-out);
+
+    svg {
+        flex-shrink: 0;
+        color: variables.$text-muted;
+        transition: color var(--dur-fast) var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            color: variables.$text-primary;
+            background-size: 100% 1px;
+
+            svg {
+                color: variables.$accent-hover;
+            }
+        }
+    }
+
+    &:focus-visible {
+        color: variables.$text-primary;
+        background-size: 100% 1px;
+    }
+}
+
+// ─── Reduced motion ───────────────────────────────────────────────────────────
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
 }
