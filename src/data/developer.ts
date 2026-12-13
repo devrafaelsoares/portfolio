@@ -1,7 +1,7 @@
 import type { Developer } from '@/types/developer';
 
 export const developer: Developer = {
-    name: 'Rafael Henrique Soares de Freitas',
+    name: 'Rafael Henrique',
     email: 'contato.devrafaelsoares@gmail.com',
     username: 'devrafaelsoares',
     sociakMedia: {

@@ -1,23 +1,28 @@
 {
     "translation": {
         "header": {
-            "language": "EN"
+            "language": "EN",
+            "language_label": "Ver em inglês",
+            "menu_open": "Abrir menu",
+            "menu_close": "Fechar menu"
         },
         "apresentation": {
-            "role": "Backend Node.js/Python e IA aplicada (LangChain)",
+            "role": "Desenvolvo sistemas completos, da API à interface: serviços distribuídos em Node.js, Python e Java, frontends em React e agentes de IA.",
             "see_projects": "Ver projetos",
             "download_cv": "Baixar currículo",
-            "role_title": "Desenvolvedor Backend · Sistemas distribuídos e IA aplicada"
+            "role_title": "Desenvolvedor de software full stack · Brasília, DF",
+            "email": "E-mail"
         },
         "nav": {
             "home": "Início",
-            "skills": "Habilidades",
+            "skills": "Stack",
             "experience": "Experiência",
             "projects": "Projetos",
-            "about": "Sobre"
+            "about": "Sobre",
+            "contact": "Contato"
         },
         "experiences": {
-            "title": "Experiências",
+            "title": "Experiência",
             "items": {
                 "pro_empresa": {
                     "company": "Pró Empresa",
@@ -48,28 +53,62 @@
                 "all": "Todos",
                 "platform": "Plataformas",
                 "api": "APIs",
-                "landing_page": "Landing Pages"
+                "landing_page": "Landing pages"
             },
             "category_labels": {
                 "PLATFORM": "Plataforma",
                 "API": "API",
-                "LANDING_PAGE": "Landing Page"
+                "LANDING_PAGE": "Landing page",
+                "DATA": "Dados"
             },
             "modal": {
-                "overview": "Visão Geral",
-                "features": "Principais Funcionalidades",
-                "screenshots": "Telas do Sistema",
-                "technologies": "Stack Tecnológica",
-                "metrics": "Métricas & Destaques",
-                "view_project": "Acessar Projeto",
+                "overview": "Visão geral",
+                "features": "Principais funcionalidades",
+                "screenshots": "Telas",
+                "technologies": "Tecnologias",
+                "metrics": "Destaques",
+                "view_project": "Acessar projeto",
                 "close": "Fechar",
                 "previous_image": "Imagem anterior",
                 "next_image": "Próxima imagem",
-                "thumbnail": "Miniatura"
+                "thumbnail": "Miniatura",
+                "view_code": "Ver código no GitHub"
             },
             "more_projects": "↓ Ver mais projetos",
             "less_projects": "↑ Menos projetos",
             "items": {
+                "radar_dou": {
+                    "title": "Radar DOU — Busca por interesse no Diário Oficial da União",
+                    "description": "Coleta o DOU todo dia e indexa cada ato com busca textual (BM25) e vetorial, para avisar quando sair um ato que bate com um interesse escrito em linguagem natural.",
+                    "overview": "Projeto próprio em desenvolvimento, com código aberto. O Radar DOU baixa todo dia o Diário Oficial da União pelo INLABS, guarda cada ato num Postgres e fatia os atos em trechos com índice textual (BM25) e vetorial, com embeddings gerados localmente. O objetivo é avisar a pessoa quando sair um ato que bate com um interesse escrito em linguagem natural, como “licitações de software em universidades federais”, sem depender de palavras-chave exatas. Hoje o projeto coleta, carrega e indexa; a busca e os alertas estão no roteiro.",
+                    "features": [
+                        "Fatiamento nos limites do DOU — Trechos de até 1.500 caracteres fechados em artigos, capítulos, seções e anexos, sem cortar linhas de tabela",
+                        "Contexto em cada trecho — Tipo, órgão, seção, data, título e ementa entram no índice BM25 e no embedding de todos os trechos",
+                        "Carga repetível — O hash do XML detecta retificações; rodar de novo atualiza o que mudou sem duplicar, com um COPY e um único upsert por ZIP",
+                        "Busca textual em português — Índice pg_search com stemmer português e filtros por dia, seção, órgão e tipo no mesmo índice",
+                        "Embeddings locais — Vetores halfvec com índice HNSW parcial por modelo, para comparar dois modelos lado a lado",
+                        "Coleta tolerante a falhas — Cada requisição ao INLABS tenta 4 vezes; uma seção com erro não impede as outras",
+                        "Ports & Adapters — Domínio e casos de uso não conhecem INLABS, Postgres nem o modelo de embeddings"
+                    ],
+                    "metrics": [
+                        {
+                            "label": "Status",
+                            "value": "Em desenvolvimento"
+                        },
+                        {
+                            "label": "Busca",
+                            "value": "BM25 + vetorial"
+                        },
+                        {
+                            "label": "Banco",
+                            "value": "Postgres 19 (ParadeDB)"
+                        },
+                        {
+                            "label": "Embeddings",
+                            "value": "Locais, multilingual-e5"
+                        }
+                    ]
+                },
                 "sofia": {
                     "title": "Sofia — Agentes de IA para Operação e Vendas",
                     "description": "Produto próprio em desenvolvimento: agentes de IA para agendar, vender e fechar pedidos no WhatsApp e Instagram, conectados a uma retaguarda de gestão com agenda, Kanban de pedidos, catálogo e CRM.",
@@ -148,37 +187,6 @@
                         }
                     ]
                 },
-                "motta_barberclub": {
-                    "title": "Motta Barberclub — Barbearia Premium",
-                    "description": "Landing page para barbearia de alto padrão em Taguatinga Norte - DF, com agendamento online integrado ao AppBarber.",
-                    "overview": "Landing page de estética luxury desenvolvida para a Motta Barberclub, barbearia de alto padrão em Taguatinga Norte - DF. Focada em performance, SEO local e agendamento pela plataforma AppBarber.",
-                    "features": [
-                        "Arquitetura com Astro focada em Core Web Vitals",
-                        "Design responsivo dark luxury com tipografia clássica (Cinzel) e moderna (Plus Jakarta Sans)",
-                        "Integração direta com o sistema de agendamento online AppBarber",
-                        "Apresentação de serviços, barboterapia com toalha quente, avaliações e mapa interativo",
-                        "Otimização de SEO local e meta tags Open Graph para redes sociais"
-                    ],
-                    "captions": [
-                        "Hero Section • Estética Dark Luxury e Chamada para Ação",
-                        "Serviços & Cortes • Tabela de Cuidados Masculinos",
-                        "Experiência & Avaliações • AppBarber 5.0 Estrelas"
-                    ],
-                    "metrics": [
-                        {
-                            "label": "Framework",
-                            "value": "Astro"
-                        },
-                        {
-                            "label": "Agendamento",
-                            "value": "AppBarber Integrado"
-                        },
-                        {
-                            "label": "Avaliação no AppBarber",
-                            "value": "5.0 Estrelas"
-                        }
-                    ]
-                },
                 "url_shortener": {
                     "title": "Enterprise URL Shortener",
                     "description": "Plataforma de encurtamento de URLs com Clean Architecture, autenticação segura e verificação de links maliciosos.",
@@ -208,32 +216,6 @@
                         {
                             "label": "Threat Intel",
                             "value": "Safe Browsing"
-                        }
-                    ]
-                },
-                "store_api": {
-                    "title": "Store API RESTful",
-                    "description": "API RESTful para catálogo de e-commerce e carrinho com Spring Boot, Redis e PostgreSQL.",
-                    "overview": "API RESTful em Java 21 e Spring Boot para e-commerce, com gerenciamento de catálogo de produtos, carrinho de compras com sessão distribuída via Redis e persistência relacional com PostgreSQL. Conta com arquitetura em camadas e conteinerização com Docker.",
-                    "features": [
-                        "Gestão de Carrinho Distribuído — Armazenamento de sessão com Redis in-memory",
-                        "Catálogo de Produtos e Categorias — CRUD completo com paginação e validação de entidades",
-                        "Autenticação e Autorização — Controle de acesso com Spring Security e Bearer Token",
-                        "Tratamento Global de Exceções — Respostas de erro padronizadas conforme RFC 7807, sem expor stack traces",
-                        "Infraestrutura em Containers — Ambiente automatizado com Docker e Docker Compose"
-                    ],
-                    "metrics": [
-                        {
-                            "label": "Sessão & Cache",
-                            "value": "Redis Distribuído"
-                        },
-                        {
-                            "label": "Persistência",
-                            "value": "PostgreSQL"
-                        },
-                        {
-                            "label": "Containers",
-                            "value": "Docker Compose"
                         }
                     ]
                 },
@@ -271,10 +253,12 @@
                     ]
                 }
             },
-            "details_of": "Ver detalhes de {{title}}"
+            "details_of": "Ver detalhes de {{title}}",
+            "filter_label": "Filtrar projetos por tipo",
+            "more": "Outros projetos"
         },
         "skills": {
-            "title": "Stack Técnica",
+            "title": "Stack",
             "categories": {
                 "languages": "Linguagens",
                 "frontend": "Frontend",
@@ -284,35 +268,96 @@
                 "ai": "IA aplicada"
             }
         },
-        "featured": {
-            "title": "Projetos em destaque",
+        "about": {
+            "title": "Sobre",
+            "bio": "Rafael Henrique é desenvolvedor de software full stack em Brasília, com foco em sistemas distribuídos e IA aplicada. Trabalha com Node.js, Python, Java e React, do planejamento à entrega, em sistemas em produção como uma plataforma com mais de 800 usuários simultâneos no pico e mais de 1.000 kits entregues.",
+            "copy_idle": "Copiar bio",
+            "copy_copied": "Copiada",
+            "copy_failed": "Não foi possível copiar",
+            "statement": "Trabalho do planejamento à entrega, no backend e no frontend. Meu foco hoje é sistemas distribuídos e IA aplicada.",
+            "facts": {
+                "location": {
+                    "label": "Base",
+                    "value": "Brasília, DF"
+                },
+                "focus": {
+                    "label": "Foco",
+                    "value": "Full stack · sistemas distribuídos e IA aplicada"
+                },
+                "current": {
+                    "label": "Atualmente",
+                    "value": "Pró Empresa, desde 2024"
+                },
+                "education": {
+                    "label": "Formação",
+                    "value": "Análise e Desenvolvimento de Sistemas · Senac"
+                }
+            },
+            "bio_label": "Bio em terceira pessoa, para eventos e perfis"
+        },
+        "a11y": {
+            "skip_to_content": "Pular para o conteúdo",
+            "main_nav": "Navegação principal",
+            "profiles": "Perfis",
+            "back_to_top": "Voltar ao topo"
+        },
+        "contact": {
+            "title": "Contato",
+            "lead": "Para vagas, projetos ou uma conversa técnica, escreva para:",
+            "resume": "Currículo (PDF)",
+            "location": "Brasília, DF · Brasil"
+        },
+        "stats": {
+            "label": "Resultados em números",
             "items": {
-                "logistics": {
-                    "value": "+1.000",
-                    "unit": "kits entregues",
-                    "name": "Plataforma de logística de kits de campanha",
-                    "context": "Pró Empresa · eleições de 2024, com +800 usuários simultâneos no pico"
+                "kits": {
+                    "label": "kits de campanha entregues",
+                    "context": "eleições de 2024"
                 },
-                "telemedicine": {
-                    "value": "Tempo real",
-                    "unit": "paciente e profissional",
-                    "name": "Plataforma de telemedicina",
-                    "context": "Pró Empresa · Java (Quarkus) e Next.js"
+                "users": {
+                    "label": "usuários simultâneos no pico",
+                    "context": "mesma plataforma"
                 },
-                "sofia": {
-                    "value": "7",
-                    "unit": "microsserviços",
-                    "name": "Sofia",
-                    "context": "Produto próprio em desenvolvimento · agentes de IA para agendar, vender e fechar pedidos"
+                "services": {
+                    "label": "microsserviços na Sofia",
+                    "context": "Python · FastAPI"
+                },
+                "elections": {
+                    "label": "eleições com atuação direta",
+                    "context": "2022 e 2024"
                 }
             }
         },
-        "about": {
-            "title": "Sobre",
-            "bio": "Rafael Henrique Soares de Freitas é Desenvolvedor Backend em Brasília, com foco em sistemas distribuídos e IA aplicada, usando Node.js, Python e LangChain. Atua em sistemas em produção, do planejamento à entrega, incluindo plataforma com mais de 800 usuários simultâneos no pico e mais de 1.000 kits entregues.",
-            "copy_idle": "Copiar bio",
-            "copy_copied": "Bio copiada",
-            "copy_failed": "Não foi possível copiar"
+        "case": {
+            "kicker": "Estudo de caso · produto próprio em desenvolvimento",
+            "open": "Ver estudo completo",
+            "screens": "Telas do produto",
+            "screen": "Tela"
+        },
+        "now": {
+            "title": "Agora",
+            "work": {
+                "label": "Trabalho",
+                "items": [
+                    "Pró Empresa · Analista de Sistemas / Desenvolvedor de Software",
+                    "desde março de 2024"
+                ]
+            },
+            "building": {
+                "label": "Construindo",
+                "items": [
+                    "Sofia · agentes de IA para atendimento e vendas",
+                    "Radar DOU · busca por interesse no Diário Oficial"
+                ]
+            },
+            "stack": {
+                "label": "Stack principal",
+                "items": ["Node.js · Python · Java · React"]
+            },
+            "base": {
+                "label": "Base",
+                "items": ["Brasília, DF"]
+            }
         }
     }
 }

@@ -1,20 +1,25 @@
 {
     "translation": {
         "header": {
-            "language": "PT"
+            "language": "PT",
+            "language_label": "Ver em português",
+            "menu_open": "Open menu",
+            "menu_close": "Close menu"
         },
         "apresentation": {
-            "role": "Node.js/Python backend and applied AI (LangChain)",
+            "role": "I build complete systems, from API to interface: distributed services in Node.js, Python and Java, React frontends and AI agents.",
             "see_projects": "See projects",
             "download_cv": "Download resume",
-            "role_title": "Backend Software Engineer · Distributed Systems & Applied AI"
+            "role_title": "Full stack software developer · Brasília, Brazil",
+            "email": "Email"
         },
         "nav": {
             "home": "Home",
-            "skills": "Skills",
+            "skills": "Stack",
             "experience": "Experience",
             "projects": "Projects",
-            "about": "About"
+            "about": "About",
+            "contact": "Contact"
         },
         "experiences": {
             "title": "Experience",
@@ -48,28 +53,62 @@
                 "all": "All",
                 "platform": "Platforms",
                 "api": "APIs",
-                "landing_page": "Landing Pages"
+                "landing_page": "Landing pages"
             },
             "category_labels": {
                 "PLATFORM": "Platform",
                 "API": "API",
-                "LANDING_PAGE": "Landing Page"
+                "LANDING_PAGE": "Landing page",
+                "DATA": "Data"
             },
             "modal": {
                 "overview": "Overview",
-                "features": "Key Features",
-                "screenshots": "System Screens",
-                "technologies": "Tech Stack",
-                "metrics": "Metrics & Highlights",
-                "view_project": "Live Project",
+                "features": "Key features",
+                "screenshots": "Screens",
+                "technologies": "Technologies",
+                "metrics": "Highlights",
+                "view_project": "Open project",
                 "close": "Close",
                 "previous_image": "Previous image",
                 "next_image": "Next image",
-                "thumbnail": "Thumbnail"
+                "thumbnail": "Thumbnail",
+                "view_code": "View code on GitHub"
             },
             "more_projects": "↓ See more projects",
             "less_projects": "↑ See fewer projects",
             "items": {
+                "radar_dou": {
+                    "title": "Radar DOU — Interest-based search over Brazil's Federal Official Gazette",
+                    "description": "Collects the Official Gazette (DOU) every day and indexes each act with full-text (BM25) and vector search, to alert when an act matches an interest written in plain language.",
+                    "overview": "Open-source personal project in development. Radar DOU downloads Brazil's Federal Official Gazette (DOU) every day from INLABS, stores each act in Postgres and splits acts into chunks with full-text (BM25) and vector indexes, using locally generated embeddings. The goal is to alert people when an act matches an interest written in plain language, such as “software procurement at federal universities”, without relying on exact keywords. Today it collects, loads and indexes; search and alerts are on the roadmap.",
+                    "features": [
+                        "DOU-aware chunking — Chunks of up to 1,500 characters that close on articles, chapters, sections and annexes, never splitting table rows",
+                        "Context in every chunk — Type, agency, section, date, title and summary go into the BM25 index and the embedding of every chunk",
+                        "Repeatable loads — An XML hash detects corrections; re-running updates what changed without duplicates, with one COPY and a single upsert per ZIP",
+                        "Portuguese full-text search — pg_search index with a Portuguese stemmer and filters by day, section, agency and type in the same index",
+                        "Local embeddings — halfvec vectors with a partial HNSW index per model, so two models can be compared side by side",
+                        "Fault-tolerant collection — Each INLABS request retries 4 times; a failing section doesn't block the others",
+                        "Ports & Adapters — Domain and use cases know nothing about INLABS, Postgres or the embedding model"
+                    ],
+                    "metrics": [
+                        {
+                            "label": "Status",
+                            "value": "In development"
+                        },
+                        {
+                            "label": "Search",
+                            "value": "BM25 + vector"
+                        },
+                        {
+                            "label": "Database",
+                            "value": "Postgres 19 (ParadeDB)"
+                        },
+                        {
+                            "label": "Embeddings",
+                            "value": "Local, multilingual-e5"
+                        }
+                    ]
+                },
                 "sofia": {
                     "title": "Sofia — AI Agents for Operations and Sales",
                     "description": "My own product in development: AI agents to schedule, sell and close orders on WhatsApp and Instagram, connected to a back office with calendar, order Kanban, catalog and CRM.",
@@ -148,37 +187,6 @@
                         }
                     ]
                 },
-                "motta_barberclub": {
-                    "title": "Motta Barberclub — Premium Barbershop",
-                    "description": "Landing page for a high-end barbershop in Taguatinga Norte, Brazil, with online booking integrated with AppBarber.",
-                    "overview": "Luxury-style landing page built for Motta Barberclub, a high-end barbershop in Taguatinga Norte, Brazil. Focused on performance, local SEO and booking through the AppBarber platform.",
-                    "features": [
-                        "Astro architecture focused on Core Web Vitals",
-                        "Responsive dark luxury design with classic (Cinzel) and modern (Plus Jakarta Sans) typography",
-                        "Direct integration with the AppBarber online booking system",
-                        "Services, hot towel treatment, reviews and interactive map",
-                        "Local SEO and Open Graph meta tags for social networks"
-                    ],
-                    "captions": [
-                        "Hero Section • Dark Luxury Style and Call to Action",
-                        "Services & Cuts • Men's Grooming Price List",
-                        "Experience & Reviews • AppBarber 5.0 Stars"
-                    ],
-                    "metrics": [
-                        {
-                            "label": "Framework",
-                            "value": "Astro"
-                        },
-                        {
-                            "label": "Booking",
-                            "value": "AppBarber Integrated"
-                        },
-                        {
-                            "label": "AppBarber Rating",
-                            "value": "5.0 Stars"
-                        }
-                    ]
-                },
                 "url_shortener": {
                     "title": "Enterprise URL Shortener",
                     "description": "URL shortening platform with Clean Architecture, secure authentication and malicious link checks.",
@@ -208,32 +216,6 @@
                         {
                             "label": "Threat Intel",
                             "value": "Safe Browsing"
-                        }
-                    ]
-                },
-                "store_api": {
-                    "title": "Store API RESTful",
-                    "description": "RESTful API for e-commerce catalog and cart with Spring Boot, Redis and PostgreSQL.",
-                    "overview": "RESTful API in Java 21 and Spring Boot for e-commerce, with product catalog management, a shopping cart with distributed sessions on Redis and relational persistence on PostgreSQL. It has a layered architecture and runs in Docker containers.",
-                    "features": [
-                        "Distributed Cart Management — Session storage with in-memory Redis",
-                        "Product and Category Catalog — Full CRUD with pagination and entity validation",
-                        "Authentication and Authorization — Access control with Spring Security and Bearer Token",
-                        "Global Exception Handling — Standard error responses following RFC 7807, without exposing stack traces",
-                        "Containerized Infrastructure — Automated environment with Docker and Docker Compose"
-                    ],
-                    "metrics": [
-                        {
-                            "label": "Session & Cache",
-                            "value": "Distributed Redis"
-                        },
-                        {
-                            "label": "Persistence",
-                            "value": "PostgreSQL"
-                        },
-                        {
-                            "label": "Containers",
-                            "value": "Docker Compose"
                         }
                     ]
                 },
@@ -271,10 +253,12 @@
                     ]
                 }
             },
-            "details_of": "View details of {{title}}"
+            "details_of": "View details of {{title}}",
+            "filter_label": "Filter projects by type",
+            "more": "More projects"
         },
         "skills": {
-            "title": "Tech Stack",
+            "title": "Stack",
             "categories": {
                 "languages": "Languages",
                 "frontend": "Frontend",
@@ -284,35 +268,93 @@
                 "ai": "Applied AI"
             }
         },
-        "featured": {
-            "title": "Featured projects",
+        "about": {
+            "title": "About",
+            "bio": "Rafael Henrique is a full stack software developer based in Brasília, Brazil, focused on distributed systems and applied AI. He works with Node.js, Python, Java and React, from planning to delivery, on production systems such as a platform with over 800 concurrent users at peak and more than 1,000 kits delivered.",
+            "copy_idle": "Copy bio",
+            "copy_copied": "Copied",
+            "copy_failed": "Couldn't copy",
+            "statement": "I work from planning to delivery, on backend and frontend. Today my focus is distributed systems and applied AI.",
+            "facts": {
+                "location": {
+                    "label": "Based in",
+                    "value": "Brasília, Brazil"
+                },
+                "focus": {
+                    "label": "Focus",
+                    "value": "Full stack · distributed systems and applied AI"
+                },
+                "current": {
+                    "label": "Currently",
+                    "value": "Pró Empresa, since 2024"
+                },
+                "education": {
+                    "label": "Education",
+                    "value": "Systems Analysis and Development · Senac"
+                }
+            },
+            "bio_label": "Third-person bio, for events and profiles"
+        },
+        "a11y": {
+            "skip_to_content": "Skip to content",
+            "main_nav": "Main navigation",
+            "profiles": "Profiles",
+            "back_to_top": "Back to top"
+        },
+        "contact": {
+            "title": "Contact",
+            "lead": "For roles, projects or a technical conversation, write to:",
+            "resume": "Resume (PDF)",
+            "location": "Brasília · Brazil"
+        },
+        "stats": {
+            "label": "Results in numbers",
             "items": {
-                "logistics": {
-                    "value": "1,000+",
-                    "unit": "kits delivered",
-                    "name": "Campaign kit logistics platform",
-                    "context": "Pró Empresa · 2024 elections, with 800+ concurrent users at peak"
+                "kits": {
+                    "label": "campaign kits delivered",
+                    "context": "2024 elections"
                 },
-                "telemedicine": {
-                    "value": "Real time",
-                    "unit": "patient and professional",
-                    "name": "Telemedicine platform",
-                    "context": "Pró Empresa · Java (Quarkus) and Next.js"
+                "users": {
+                    "label": "concurrent users at peak",
+                    "context": "same platform"
                 },
-                "sofia": {
-                    "value": "7",
-                    "unit": "microservices",
-                    "name": "Sofia",
-                    "context": "My own product in development · AI agents to schedule, sell and close orders"
+                "services": {
+                    "label": "microservices in Sofia",
+                    "context": "Python · FastAPI"
+                },
+                "elections": {
+                    "label": "elections worked on directly",
+                    "context": "2022 and 2024"
                 }
             }
         },
-        "about": {
-            "title": "About",
-            "bio": "Rafael Henrique Soares de Freitas is a Backend Software Engineer based in Brasília, Brazil, focused on distributed systems and applied AI with Node.js, Python and LangChain. Rafael works on production systems, from planning to delivery, including a platform with over 800 concurrent users at peak and more than 1,000 kits delivered.",
-            "copy_idle": "Copy bio",
-            "copy_copied": "Bio copied",
-            "copy_failed": "Couldn't copy"
+        "case": {
+            "kicker": "Case study · own product in development",
+            "open": "Read the full case",
+            "screens": "Product screens",
+            "screen": "Screen"
+        },
+        "now": {
+            "title": "Now",
+            "work": {
+                "label": "Work",
+                "items": ["Pró Empresa · Systems Analyst / Software Developer", "since March 2024"]
+            },
+            "building": {
+                "label": "Building",
+                "items": [
+                    "Sofia · AI agents for customer service and sales",
+                    "Radar DOU · interest-based search over the Official Gazette"
+                ]
+            },
+            "stack": {
+                "label": "Main stack",
+                "items": ["Node.js · Python · Java · React"]
+            },
+            "base": {
+                "label": "Based in",
+                "items": ["Brasília, Brazil"]
+            }
         }
     }
 }
