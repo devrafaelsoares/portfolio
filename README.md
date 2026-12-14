@@ -1,55 +1,101 @@
-# 🔰 Portfólio
+<h1 align="center">
+  <img src="docs/brand/rota.svg" alt="" width="56"><br>
+  devrafaelsoares
+</h1>
 
-![GitHub Repo Size][github-repo-size-shield]
-![GitHub Language Count][github-language-count]
-![Github Open Issues][github-open-issues]
-![Github Open Pull Requests][github-open-pull-requests]
+<p align="center">
+  Portfólio de Rafael Henrique, desenvolvedor full stack em Brasília, construído com React 18, TypeScript e Vite.
+</p>
 
-## 📜 Seções
+<p align="center">
+  <img src="https://img.shields.io/badge/React-18.3-075fe4?logo=react&logoColor=white" alt="React 18.3">
+  <img src="https://img.shields.io/badge/TypeScript-5.4-075fe4?logo=typescript&logoColor=white" alt="TypeScript 5.4">
+  <img src="https://img.shields.io/badge/Vite-8-075fe4?logo=vite&logoColor=white" alt="Vite 8">
+  <img src="https://img.shields.io/badge/Sass-1.77-075fe4?logo=sass&logoColor=white" alt="Sass 1.77">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-13171c" alt="Licença MIT"></a>
+</p>
 
-Portfólio é composto pelas seguintes seções:
+<p align="center">
+  <a href="https://devrafaelsoares.com.br">devrafaelsoares.com.br</a> ·
+  <a href="#início-rápido">Início rápido</a> ·
+  <a href="docs/conteudo.md">Conteúdo</a> ·
+  <a href="docs/architecture.md">Arquitetura</a> ·
+  <a href="docs/brand/README.md">Marca</a>
+</p>
 
--   **Apresentação:** Apresentação do portfólio.
--   **Habilidades:** Habilidades técnicas
--   **Experiências:** Experiência com o ramo tecnológico
--   **Projetos:** Projetos divulgados
+---
 
-## Tecnologias utilizadas:
+## Visão geral
 
-![React][react-badge]
-![Typescript][typescript-badge]
-![NodeJS][node-js-badge]
-![Sass][sass-badge]
+Página única que apresenta quem eu sou, onde trabalhei e o que construí, em português e
+inglês. Cada projeto abre um estudo com visão geral, funcionalidades, números e capturas de
+tela, num link que pode ser compartilhado.
 
-## 🚀 Getting Started
+O site é estático: não tem backend nem variáveis de ambiente. Todo o conteúdo fica em
+`src/data/` e nos arquivos de tradução, então incluir um projeto ou uma experiência não exige
+mexer em componente.
+
+## Destaques
+
+- **Conteúdo separado do layout.** Dados em `src/data/*.ts`, textos em
+  `src/i18n/locales/pt-BR.json` e `en-US.json`, ligados pelo mesmo id. Veja
+  [Conteúdo](docs/conteudo.md).
+- **Bilíngue.** i18next com `pt-BR` como padrão; a escolha fica salva no `localStorage`
+  (`portfolio-lang`) e o `lang` do documento acompanha.
+- **Projeto aberto na URL.** `?projeto=sofia&tela=3` abre o modal direto na captura; o botão
+  Voltar fecha o modal.
+- **Seções numeradas e navegação viva.** Cada seção tem número (01 a 05) e fio próprio; o
+  menu marca a seção que está na tela com `IntersectionObserver`.
+- **Movimento curto e opcional.** Entradas com Framer Motion, de 140 a 280ms, e nada
+  se move com `prefers-reduced-motion`.
+- **Identidade própria.** O símbolo Rota, um r desenhado como rota, gerado por script a partir
+  das cores do tema. Veja [Marca](docs/brand/README.md).
+
+## Início rápido
+
+Requisitos: Node.js 24 (versão do `.nvmrc`) e npm.
 
 ```bash
-# Clone o repositório
 git clone https://github.com/devrafaelsoares/portfolio.git
-
-# Instale as dependências
-yarn install
-
-# Execute em modo de desenvolvimento
-yarn dev
+cd portfolio
+npm install
+npm run dev
 ```
 
-## 🌐 Deploy
+O Vite sobe em `http://localhost:5173` com recarga automática. Para abrir um projeto direto
+no modal, use `http://localhost:5173/?projeto=grifo`.
 
-O projeto está disponível em: [devrafaelsoares.com.br](https://devrafaelsoares.com.br)
+## Comandos
 
-## 📍 Considerações Finais
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento do Vite |
+| `npm run build` | Checa os tipos com `tsc` e gera o site em `dist/` |
+| `npm run preview` | Serve o `dist/` localmente, como em produção |
+| `npm run lint` | ESLint em todo o projeto (`lint:fix` corrige o que der) |
+| `npm run format` | Prettier em `src/` (`format:check` só confere) |
 
-[![Linkedin][linkedin-badge]][linkedin-profile]
+## Estrutura
 
-[github-repo-size-shield]: https://img.shields.io/github/repo-size/devrafaelsoares/portfolio
-[github-language-count]: https://img.shields.io/github/languages/count/devrafaelsoares/portfolio
-[github-open-issues]: https://img.shields.io/bitbucket/issues/devrafaelsoares/portfolio
-[github-open-pull-requests]: https://img.shields.io/bitbucket/pr-raw/devrafaelsoares/portfolio
-[linkedin]: https://www.linkedin.com/in/rafael-henrique-soares-de-freitas-2a667a23a/
-[typescript-badge]: https://img.shields.io/badge/-Typescript-333333?style=flat&logo=typescript
-[react-badge]: https://img.shields.io/badge/-React-333333?style=flat&logo=react
-[node-js-badge]: https://img.shields.io/badge/-NodeJS-333333?style=flat&logo=node.js
-[sass-badge]: https://img.shields.io/badge/-Sass-333333?style=flat&logo=sass
-[linkedin-badge]: https://img.shields.io/badge/-Linkedin-333333?style=flat&logo=linkedin&logoColor=%230077b3
-[linkedin-profile]: https://www.linkedin.com/in/rafael-henrique-soares-de-freitas-2a667a23a/
+| Diretório | O que tem |
+|---|---|
+| `src/components` | Cabeçalho, seções, modal de projeto, rodapé e ícones |
+| `src/data` | Projetos, experiências, tecnologias e navegação |
+| `src/i18n` | Configuração do i18next e os textos em pt-BR e en-US |
+| `src/hooks` | Seção ativa, estado na URL e trava de rolagem |
+| `src/assets/styles` | Sass: variáveis do tema e um arquivo por componente |
+| `public` | Favicon, currículo em PDF, imagens de projetos e tecnologias |
+| `docs` | Arquitetura, guia de conteúdo e guia do símbolo |
+| `scripts/brand` | Gera o símbolo, o favicon e os avatares |
+
+Detalhes em [Arquitetura](docs/architecture.md).
+
+## Deploy
+
+O site roda na Vercel, em [devrafaelsoares.com.br](https://devrafaelsoares.com.br). A Vercel
+detecta o Vite e publica o resultado de `npm run build` (`dist/`).
+
+## Licença
+
+O código está sob a [licença MIT](LICENSE). Textos, currículo, imagens e o símbolo Rota não
+estão cobertos pela licença: são pessoais.
