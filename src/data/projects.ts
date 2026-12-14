@@ -30,12 +30,13 @@ type ProjectData = {
 
 const projectsData: ProjectData[] = [
     {
-        id: 'radar_dou',
+        id: 'grifo',
         category: 'DATA',
-        image: { url: 'projects/radar-dou.svg' },
+        image: { url: 'projects/grifo.svg' },
         date: new Date('2026-12-13'),
-        url: 'https://github.com/devrafaelsoares/radar-dou',
+        url: 'https://github.com/devrafaelsoares/grifo',
         technologies: [PYTHON, POSTGRESQL, DOCKER],
+        screenshots: ['projects/screenshots/grifo-capa.svg'],
     },
     {
         id: 'sofia',

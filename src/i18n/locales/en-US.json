@@ -77,10 +77,13 @@
             "more_projects": "↓ See more projects",
             "less_projects": "↑ See fewer projects",
             "items": {
-                "radar_dou": {
-                    "title": "Radar DOU — Interest-based search over Brazil's Federal Official Gazette",
+                "grifo": {
+                    "captions": [
+                        "Grifo's identity: the D of Diário drawn with lines of text, with the matching line highlighted"
+                    ],
+                    "title": "Grifo — Interest-based search over Brazil's Federal Official Gazette",
                     "description": "Collects the Official Gazette (DOU) every day and indexes each act with full-text (BM25) and vector search, to alert when an act matches an interest written in plain language.",
-                    "overview": "Open-source personal project in development. Radar DOU downloads Brazil's Federal Official Gazette (DOU) every day from INLABS, stores each act in Postgres and splits acts into chunks with full-text (BM25) and vector indexes, using locally generated embeddings. The goal is to alert people when an act matches an interest written in plain language, such as “software procurement at federal universities”, without relying on exact keywords. Today it collects, loads and indexes; search and alerts are on the roadmap.",
+                    "overview": "Open-source personal project in development. Grifo downloads Brazil's Federal Official Gazette (DOU) every day from INLABS, stores each act in Postgres and splits acts into chunks with full-text (BM25) and vector indexes, using locally generated embeddings. The goal is to alert people when an act matches an interest written in plain language, such as “software procurement at federal universities”, without relying on exact keywords. Today it collects, loads and indexes; search and alerts are on the roadmap.",
                     "features": [
                         "DOU-aware chunking — Chunks of up to 1,500 characters that close on articles, chapters, sections and annexes, never splitting table rows",
                         "Context in every chunk — Type, agency, section, date, title and summary go into the BM25 index and the embedding of every chunk",
@@ -347,7 +350,7 @@
                 "label": "Building",
                 "items": [
                     "Sofia · AI agents for customer service and sales",
-                    "Radar DOU · interest-based search over the Official Gazette"
+                    "Grifo · interest-based search over the Official Gazette"
                 ]
             },
             "stack": {

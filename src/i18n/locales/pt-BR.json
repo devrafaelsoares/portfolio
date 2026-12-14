@@ -77,10 +77,13 @@
             "more_projects": "↓ Ver mais projetos",
             "less_projects": "↑ Menos projetos",
             "items": {
-                "radar_dou": {
-                    "title": "Radar DOU — Busca por interesse no Diário Oficial da União",
+                "grifo": {
+                    "captions": [
+                        "Identidade do Grifo: o D de Diário feito de linhas, com a linha encontrada grifada em urucum"
+                    ],
+                    "title": "Grifo — Busca por interesse no Diário Oficial da União",
                     "description": "Coleta o DOU todo dia e indexa cada ato com busca textual (BM25) e vetorial, para avisar quando sair um ato que bate com um interesse escrito em linguagem natural.",
-                    "overview": "Projeto próprio em desenvolvimento, com código aberto. O Radar DOU baixa todo dia o Diário Oficial da União pelo INLABS, guarda cada ato num Postgres e fatia os atos em trechos com índice textual (BM25) e vetorial, com embeddings gerados localmente. O objetivo é avisar a pessoa quando sair um ato que bate com um interesse escrito em linguagem natural, como “licitações de software em universidades federais”, sem depender de palavras-chave exatas. Hoje o projeto coleta, carrega e indexa; a busca e os alertas estão no roteiro.",
+                    "overview": "Projeto próprio em desenvolvimento, com código aberto. O Grifo baixa todo dia o Diário Oficial da União pelo INLABS, guarda cada ato num Postgres e fatia os atos em trechos com índice textual (BM25) e vetorial, com embeddings gerados localmente. O objetivo é avisar a pessoa quando sair um ato que bate com um interesse escrito em linguagem natural, como “licitações de software em universidades federais”, sem depender de palavras-chave exatas. Hoje o projeto coleta, carrega e indexa; a busca e os alertas estão no roteiro.",
                     "features": [
                         "Fatiamento nos limites do DOU — Trechos de até 1.500 caracteres fechados em artigos, capítulos, seções e anexos, sem cortar linhas de tabela",
                         "Contexto em cada trecho — Tipo, órgão, seção, data, título e ementa entram no índice BM25 e no embedding de todos os trechos",
@@ -350,7 +353,7 @@
                 "label": "Construindo",
                 "items": [
                     "Sofia · agentes de IA para atendimento e vendas",
-                    "Radar DOU · busca por interesse no Diário Oficial"
+                    "Grifo · busca por interesse no Diário Oficial"
                 ]
             },
             "stack": {
