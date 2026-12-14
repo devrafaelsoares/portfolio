@@ -194,8 +194,11 @@
                     ]
                 },
                 "url_shortener": {
-                    "title": "Enterprise URL Shortener",
-                    "description": "Plataforma de encurtamento de URLs com Clean Architecture, autenticação segura e verificação de links maliciosos.",
+                    "captions": [
+                        "Identidade do Atalho: quatro quadras cortadas pela trilha diagonal, como os caminhos abertos nos gramados de Brasília"
+                    ],
+                    "title": "Atalho — Encurtador de URLs com verificação de segurança",
+                    "description": "API de encurtamento de URLs que bloqueia destinos de uma lista de risco antes de criar o link e serve o redirecionamento a partir de cache no Redis.",
                     "overview": "Sistema backend em Node.js (Fastify) e TypeScript, projetado com Clean Architecture (Hexagonal), com desacoplamento entre regras de negócio, persistência (Sequelize/PostgreSQL) e interfaces web. Usa o padrão Cache-Aside com Redis nos redirecionamentos e gera IDs com crypto.randomBytes (CSPRNG) e conversão para Base62.",
                     "features": [
                         "Geração de IDs — crypto.randomBytes (CSPRNG) com conversão para Base62",
@@ -226,9 +229,12 @@
                     ]
                 },
                 "spring_auth": {
-                    "title": "Spring Boot Auth",
-                    "description": "API REST de autenticação e autorização com Spring Security, JWT RSA256 assimétrico e cookies HttpOnly.",
-                    "overview": "API REST de autenticação e autorização com Spring Boot 3 e Java 21 LTS. Implementa controle de acesso baseado em papéis (RBAC) com três níveis: Usuários, Papéis (Roles) e Privilégios (Privileges). A autenticação usa JWT assinado com criptografia assimétrica RSA256, entregue por cookies HttpOnly + Secure + SameSite=Strict para mitigar XSS, CSRF e interceptação de tokens.",
+                    "captions": [
+                        "Identidade do Limiar: um módulo de cobogó com três vãos fechados e um aberto até o chão, a passagem"
+                    ],
+                    "title": "Limiar — Autenticação adaptativa por risco para Spring Boot",
+                    "description": "API de autenticação que pontua cada login pelo contexto (dispositivo, rede, sinais de automação e volume de falhas) e decide entre acesso direto, verificação por código ou bloqueio.",
+                    "overview": "API REST de autenticação e autorização com Spring Boot 4 e Java 21 LTS. Implementa controle de acesso baseado em papéis (RBAC) com três níveis: Usuários, Papéis (Roles) e Privilégios (Privileges). A autenticação usa JWT assinado com criptografia assimétrica RSA256, entregue por cookies HttpOnly + Secure + SameSite=Strict para mitigar XSS, CSRF e interceptação de tokens.",
                     "features": [
                         "JWT com RSA256 — Criptografia assimétrica: a chave privada assina os tokens e a pública valida",
                         "Cookies Seguros — Flags HttpOnly, Secure (HTTPS-only) e SameSite=Strict para mitigar XSS e CSRF",
@@ -254,7 +260,7 @@
                         },
                         {
                             "label": "Linguagem & Framework",
-                            "value": "Java 21 • Spring Boot 3"
+                            "value": "Java 21 • Spring Boot 4"
                         }
                     ]
                 }

@@ -65,16 +65,20 @@ const projectsData: ProjectData[] = [
     {
         id: 'url_shortener',
         category: 'API',
-        image: { url: 'projects/url-shortener.png?v=2' },
+        image: { url: 'projects/atalho.svg' },
         date: new Date('2025-01-12'),
+        url: 'https://github.com/devrafaelsoares/url-shortener',
         technologies: [TYPESCRIPT, NODEJS, POSTGRESQL, REDIS, DOCKER],
+        screenshots: ['projects/screenshots/atalho-capa.svg'],
     },
     {
         id: 'spring_auth',
         category: 'API',
-        image: { url: 'projects/spring-auth.png?v=3' },
+        image: { url: 'projects/limiar.svg' },
         date: new Date('2024-02-12'),
+        url: 'https://github.com/devrafaelsoares/spring-app-auth',
         technologies: [JAVA, SPRINGBOOT, POSTGRESQL, DOCKER],
+        screenshots: ['projects/screenshots/limiar-capa.svg'],
     },
 ];
 

@@ -194,8 +194,11 @@
                     ]
                 },
                 "url_shortener": {
-                    "title": "Enterprise URL Shortener",
-                    "description": "URL shortening platform with Clean Architecture, secure authentication and malicious link checks.",
+                    "captions": [
+                        "Atalho's identity: four city blocks cut by a diagonal footpath, like the shortcuts worn into Brasília's lawns"
+                    ],
+                    "title": "Atalho — URL shortener with safety checks",
+                    "description": "URL shortening API that blocks destinations on a risk list before creating the link and serves redirects from a Redis cache.",
                     "overview": "Backend system in Node.js (Fastify) and TypeScript, designed with Clean Architecture (Hexagonal), decoupling business rules, persistence (Sequelize/PostgreSQL) and web interfaces. It uses the Cache-Aside pattern with Redis for redirects and generates IDs with crypto.randomBytes (CSPRNG) and Base62 conversion.",
                     "features": [
                         "ID Generation — crypto.randomBytes (CSPRNG) with Base62 conversion",
@@ -226,9 +229,12 @@
                     ]
                 },
                 "spring_auth": {
-                    "title": "Spring Boot Auth",
-                    "description": "Authentication and authorization REST API with Spring Security, asymmetric RSA256 JWT and HttpOnly cookies.",
-                    "overview": "Authentication and authorization REST API with Spring Boot 3 and Java 21 LTS. It implements role-based access control (RBAC) with three levels: Users, Roles and Privileges. Authentication uses JWT signed with asymmetric RSA256, delivered through HttpOnly + Secure + SameSite=Strict cookies to mitigate XSS, CSRF and token interception.",
+                    "captions": [
+                        "Limiar's identity: a cobogó block with three closed openings and one open to the ground, the passage"
+                    ],
+                    "title": "Limiar — Risk-based adaptive authentication for Spring Boot",
+                    "description": "Authentication API that scores every login by its context (device, network, automation signals and failure volume) and decides between direct access, code verification or blocking.",
+                    "overview": "Authentication and authorization REST API with Spring Boot 4 and Java 21 LTS. It implements role-based access control (RBAC) with three levels: Users, Roles and Privileges. Authentication uses JWT signed with asymmetric RSA256, delivered through HttpOnly + Secure + SameSite=Strict cookies to mitigate XSS, CSRF and token interception.",
                     "features": [
                         "JWT with RSA256 — Asymmetric cryptography: the private key signs tokens and the public key validates them",
                         "Secure Cookies — HttpOnly, Secure (HTTPS-only) and SameSite=Strict flags to mitigate XSS and CSRF",
@@ -254,7 +260,7 @@
                         },
                         {
                             "label": "Language & Framework",
-                            "value": "Java 21 • Spring Boot 3"
+                            "value": "Java 21 • Spring Boot 4"
                         }
                     ]
                 }
