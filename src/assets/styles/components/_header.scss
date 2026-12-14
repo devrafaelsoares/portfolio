@@ -48,15 +48,30 @@
     }
 
     &__mark {
-        width: 1.15rem;
-        height: 1.15rem;
-        fill: variables.$accent;
-        transition: transform var(--dur-slow) var(--ease-out);
+        width: 1.5rem;
+        height: 1.5rem;
+        // O símbolo ocupa 46 de 64 unidades: compensa a margem interna do viewBox.
+        margin: -0.2rem -0.15rem -0.2rem -0.3rem;
+
+        .logo-rota__stem {
+            fill: variables.$text-primary;
+        }
+
+        .logo-rota__arm {
+            fill: variables.$accent-hover;
+            transition: transform var(--dur-med) var(--ease-out);
+        }
     }
 
     @media (hover: hover) and (pointer: fine) {
-        &__brand:hover &__mark {
-            transform: rotate(60deg);
+        &__brand:hover &__mark .logo-rota__arm {
+            transform: translateX(2px);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &__mark .logo-rota__arm {
+            transition: none;
         }
     }
 
